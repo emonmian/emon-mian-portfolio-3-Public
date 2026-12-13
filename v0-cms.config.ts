@@ -27,5 +27,16 @@ export default defineConfig({
         ).optional(),
       }),
     }),
+    manuscripts: defineCollection({
+      label: 'Manuscripts in Preparation',
+      schema: z.object({
+        title: fields.text(),
+        status: z.enum(['in-preparation']).default('in-preparation'),
+        topicTags: z.array(z.string()),
+        venueLine: fields.text(),
+        statusLine: fields.text(),
+        manuscriptUrl: fields.text(),
+      }),
+    }),
   },
 })
