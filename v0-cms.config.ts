@@ -38,5 +38,14 @@ export default defineConfig({
         manuscriptUrl: fields.text(),
       }),
     }),
+    experienceCertificates: defineCollection({
+      label: 'Experience Certificates',
+      schema: z.object({
+        title: fields.text(),
+        dhumketuCertificate: fields.image(),
+        softsasiCertificate: fields.image(),
+        softsasiDate: fields.text(),
+      }),
+    }),
   },
 })
