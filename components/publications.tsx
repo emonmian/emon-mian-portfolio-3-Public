@@ -1,7 +1,8 @@
-import { BookOpen, ExternalLink, FileText } from 'lucide-react'
+import { BookOpen, Clock, ExternalLink, FileText } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 import { Reveal } from '@/components/reveal'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { cms } from '@/lib/cms'
 
 const journals = [
   {
@@ -51,7 +52,13 @@ const conferences = [
   },
 ]
 
-export function Publications() {
+export async function Publications() {
+  const manuscriptEntry = await cms.getEntry(
+    'manuscripts',
+    'cma-77ghz-mmwave-patch-array-aerospace-shm',
+  )
+  const manuscript = manuscriptEntry?.data
+
   return (
     <section id="publications" className="relative px-4 py-24 sm:px-6">
       <div className="mx-auto max-w-6xl">
@@ -159,6 +166,53 @@ export function Publications() {
                 </Reveal>
               ))}
             </div>
+          </div>
+
+          {/* Manuscripts in Preparation Section */}
+          <div>
+            <Reveal className="mb-4 flex items-center gap-2">
+              <Clock className="h-5 w-5 text-primary" />
+              <h3 className="font-heading text-lg font-semibold">
+                Manuscripts in Preparation
+              </h3>
+            </Reveal>
+            <p className="mb-4 text-sm text-muted-foreground">
+              Ongoing research manuscripts currently under active development and refinement.
+            </p>
+            {manuscript?.status === 'in-preparation' && (
+              <Reveal>
+                <article className="glass gradient-border group rounded-2xl p-5 transition-all hover:shadow-lg">
+                  <div className="mb-2 flex items-start justify-between gap-3">
+                    <h4 className="flex-1 font-heading text-base font-semibold leading-snug text-foreground">
+                      {manuscript.title}
+                    </h4>
+                    <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-chart-5/30 bg-chart-5/15 px-2.5 py-1 font-mono text-xs text-chart-5">
+                      In Preparation
+                    </span>
+                  </div>
+                  <p className="text-xs text-muted-foreground/75">
+                    {manuscript.topicTags.join(' • ')}
+                  </p>
+                  <div className="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
+                    <p>{manuscript.venueLine}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="font-mono text-xs text-muted-foreground/75">
+                        {manuscript.statusLine}
+                      </p>
+                      <a
+                        className={buttonVariants({ size: 'sm', variant: 'outline' })}
+                        href={manuscript.manuscriptUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <ExternalLink data-icon="inline-start" />
+                        View Manuscript
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            )}
           </div>
         </div>
       </div>
