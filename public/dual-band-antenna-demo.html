@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-Band (1.584 / 2.45 GHz) Suspended Air-Gap DGS Microstrip Patch Antenna — Interactive 3D &amp; Deep EM Physics Studio</title>
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & BASE STYLES (100% OFFLINE, ZERO EXTERNAL DEPENDENCIES)
+           ===================================================================== */
+        :root {
+            --bg-body: #0b1120;
+            --bg-surface: #111827;
+            --bg-card: #1e293b;
+            --bg-elevated: #0f172a;
+            --border-subtle: rgba(56, 189, 248, 0.18);
+            --border-slate: rgba(148, 163, 184, 0.16);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-violet: #a855f7;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1340px; margin: 0 auto; width: 100%; }
+
+        /* =====================================================================
+           STICKY GLOBAL CONTROL BAR
+           ===================================================================== */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(11, 17, 32, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 10px 18px;
+        }
+
+        .sticky-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 13px;
+            background: rgba(56, 189, 248, 0.32);
+            display: inline-block;
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: #e0f2fe;
+            background: rgba(14, 165, 233, 0.16);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: none;
+            transition: all 0.2s ease;
+        }
+        .linkedin-link:hover {
+            color: #ffffff;
+            background: rgba(10, 102, 194, 0.85);
+            border-color: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+            transform: translateY(-1px);
+        }
+        .linkedin-link svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .status-dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+        }
+
+        .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .nav-pill {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid var(--border-slate);
+            transition: all 0.2s ease;
+        }
+        .nav-pill:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        /* =====================================================================
+           HERO HEADER & KPI CARDS
+           ===================================================================== */
+        .hero-header {
+            background: radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14), transparent 52%),
+                        radial-gradient(circle at 86% 10%, rgba(16, 185, 129, 0.1), transparent 48%),
+                        #0d1526;
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 24px 18px 22px;
+        }
+
+        .hero-title {
+            font-size: clamp(1.32rem, 2.3vw, 1.92rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.24;
+            color: #f8fafc;
+            max-width: 1080px;
+        }
+        .hero-title span { color: var(--accent-cyan); }
+
+        .hero-subtitle {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 960px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .kpi-card {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+        }
+        .kpi-label {
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+        .kpi-value {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 3px;
+            font-family: var(--font-mono);
+        }
+        .kpi-sub { font-size: 0.72rem; color: var(--accent-cyan); margin-top: 2px; }
+
+        /* =====================================================================
+           MAIN WORKSPACE & SECTION PANELS
+           ===================================================================== */
+        main { padding: 18px 18px 50px; }
+
+        .section-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 22px 0 12px;
+        }
+        .section-heading h2 {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .section-heading h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 19px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-emerald));
+        }
+        .section-hint { font-size: 0.76rem; color: var(--text-secondary); }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .panel-header {
+            background: rgba(30, 41, 59, 0.75);
+            border-bottom: 1px solid var(--border-slate);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .panel-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .panel-badge {
+            font-size: 0.68rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent-cyan);
+        }
+
+        /* Toggle Pill Strip for Deep Physics */
+        .toggle-strip {
+            background: #0d1526;
+            border-bottom: 1px solid var(--border-slate);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-pill {
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(30, 41, 59, 0.8);
+            color: var(--text-secondary);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.18s ease;
+            user-select: none;
+        }
+        .toggle-pill .dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #475569;
+            transition: all 0.18s ease;
+        }
+        .toggle-pill.active {
+            color: #f8fafc;
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
+        }
+        .toggle-pill.active[data-color="amber"] { border-color: var(--accent-amber); background: rgba(245, 158, 11, 0.15); }
+        .toggle-pill.active[data-color="amber"] .dot { background: var(--accent-amber); box-shadow: 0 0 8px var(--accent-amber); }
+        .toggle-pill.active[data-color="emerald"] { border-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.15); }
+        .toggle-pill.active[data-color="emerald"] .dot { background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald); }
+        .toggle-pill.active[data-color="rose"] { border-color: var(--accent-rose); background: rgba(244, 63, 94, 0.15); }
+        .toggle-pill.active[data-color="rose"] .dot { background: var(--accent-rose); box-shadow: 0 0 8px var(--accent-rose); }
+        .toggle-pill.active[data-color="cyan"] { border-color: var(--accent-cyan); background: rgba(56, 189, 248, 0.15); }
+        .toggle-pill.active[data-color="cyan"] .dot { background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
+        .toggle-pill.active[data-color="violet"] { border-color: var(--accent-violet); background: rgba(168, 85, 247, 0.16); }
+        .toggle-pill.active[data-color="violet"] .dot { background: var(--accent-violet); box-shadow: 0 0 8px var(--accent-violet); }
+
+        .canvas-stage {
+            position: relative;
+            width: 100%;
+            height: 430px;
+            background: #060b14;
+            overflow: hidden;
+        }
+        .canvas-stage.deep-cross { height: 500px; background: #070d19; }
+        .canvas-stage.s11-stage { height: 320px; background: #070d19; }
+        .canvas-stage.farfield-stage { height: 460px; background: #ffffff; }
+        .canvas-stage.cst-bg { background: #ffffff; }
+
+        canvas { display: block; width: 100%; height: 100%; }
+
+        .panel-controls {
+            background: #0d1526;
+            border-top: 1px solid var(--border-slate);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .telemetry-bar {
+            background: #09101f;
+            border-top: 1px solid rgba(56, 189, 248, 0.15);
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+        .telemetry-item strong { color: #f8fafc; }
+
+        .upload-bar {
+            background: #09101f;
+            border-top: 1px solid var(--border-slate);
+            padding: 9px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .slider-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+        }
+        .slider-wrap span.val {
+            font-family: var(--font-mono);
+            color: var(--accent-amber);
+            min-width: 36px;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 96px;
+            height: 5px;
+            background: #1e293b;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: var(--accent-cyan);
+            border: 2px solid #0b1120;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+        }
+
+        button, .file-btn {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            transition: all 0.18s ease;
+        }
+
+        .btn {
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            background: #1e293b;
+            color: var(--text-primary);
+            border: 1px solid #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn:hover { background: #293548; border-color: var(--accent-cyan); }
+        .btn.active {
+            background: linear-gradient(135deg, #38bdf8, #10b981);
+            color: #04101f;
+            border-color: transparent;
+            font-weight: 700;
+        }
+        .btn.danger {
+            background: rgba(244, 63, 94, 0.14);
+            color: #fda4af;
+            border-color: rgba(244, 63, 94, 0.35);
+        }
+        .btn.danger:hover { background: rgba(244, 63, 94, 0.26); }
+
+        .tab-group {
+            display: inline-flex;
+            background: #0b1120;
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            padding: 2px;
+        }
+        .tab-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+        .tab-btn.active {
+            background: var(--accent-cyan);
+            color: #04101f;
+            font-weight: 700;
+        }
+
+        .file-btn {
+            font-size: 0.71rem;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: var(--radius-sm);
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan);
+            border: 1px dashed rgba(56, 189, 248, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .file-btn:hover { background: rgba(56, 189, 248, 0.2); }
+        .file-btn.loaded {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.65);
+            border-style: solid;
+        }
+
+        .stage-hint {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            font-size: 0.69rem;
+            color: rgba(203, 213, 225, 0.9);
+            background: rgba(11, 17, 32, 0.78);
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .stage-hint.light {
+            color: #334155;
+            background: rgba(241, 245, 249, 0.9);
+            border-color: #cbd5e1;
+        }
+
+        /* 3D Rotatable Media Overlay */
+        .media-3d-overlay {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            perspective: 950px;
+            overflow: hidden;
+            z-index: 3;
+            cursor: grab;
+        }
+        .media-3d-overlay:active { cursor: grabbing; }
+
+        .media-3d-card {
+            max-width: 84%;
+            max-height: 84%;
+            transform-style: preserve-3d;
+            transition: transform 0.04s linear;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2);
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            padding: 6px;
+            user-select: none;
+            pointer-events: none;
+        }
+        .media-3d-card img {
+            display: block;
+            max-width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        .overlay-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            color: #34d399;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 6px;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        /* =====================================================================
+           SECTION 5: DEEP TECHNICAL PHYSICS BLOG (2 FOCUSED BLOCKS)
+           ===================================================================== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 8px;
+        }
+
+        .blog-block {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 26px 24px 28px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .blog-tag.emerald {
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .blog-block h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.3;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .blog-block h4 {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin: 12px 0 5px;
+        }
+        .blog-block h4.emerald { color: #34d399; }
+
+        .blog-block p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            line-height: 1.74;
+            margin-bottom: 11px;
+        }
+        .blog-block strong { color: #f8fafc; }
+
+        /* Crisp Offline HTML/CSS Stacked Equations */
+        .eq-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .eq-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05));
+            border: 1px solid rgba(56, 189, 248, 0.26);
+            border-radius: var(--radius-md);
+            padding: 12px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .eq-formula {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.01rem;
+            color: #e0f2fe;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .eq-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 3px;
+            line-height: 1.15;
+            font-size: 0.92em;
+        }
+        .frac .num {
+            border-bottom: 1.2px solid #93c5fd;
+            padding: 0 4px 2px;
+            text-align: center;
+        }
+        .frac .den {
+            padding: 2px 4px 0;
+            text-align: center;
+        }
+        .vec {
+            display: inline-block;
+            position: relative;
+            font-weight: 700;
+            font-style: normal;
+        }
+        .vec::before {
+            content: "→";
+            position: absolute;
+            top: -0.62em;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.68em;
+            font-weight: 400;
+            color: var(--accent-cyan);
+        }
+        .math-i { font-style: italic; }
+
+        footer {
+            text-align: center;
+            padding: 20px 16px 28px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-slate);
+        }
+
+        @media (max-width: 1020px) {
+            .grid-2col, .blog-grid { grid-template-columns: 1fr; }
+            .canvas-stage { height: 385px; }
+            .canvas-stage.deep-cross { height: 470px; }
+        }
+        @media (max-width: 600px) {
+            .hero-header { padding: 18px 14px; }
+            main { padding: 14px 12px 36px; }
+            .canvas-stage { height: 340px; }
+            .canvas-stage.deep-cross { height: 440px; }
+            .blog-block { padding: 20px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         STICKY GLOBAL FREQUENCY SWITCHER & NAVIGATION
+         ===================================================================== -->
+    <div class="sticky-bar">
+        <div class="container sticky-inner">
+            <div class="brand-pill">
+                <span class="status-dot"></span>
+                <span>RF &amp; ANTENNA EM PHYSICS - BY MD. EMON MIAN</span>
+                <span class="brand-divider" aria-hidden="true"></span>
+                <a class="linkedin-link" href="https://www.linkedin.com/in/emonmian/" target="_blank" rel="noopener noreferrer" aria-label="Md. Emon Mian LinkedIn Profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a class="nav-pill" href="#sec-3d">1. 3D Stackup</a>
+                <a class="nav-pill" href="#sec-current">2. Surface Current</a>
+                <a class="nav-pill" href="#sec-deep-physics">3. Deep EM Physics &amp; S11</a>
+                <a class="nav-pill" href="#sec-farfield">4. 3D Farfield</a>
+                <a class="nav-pill" href="#sec-blog">5. Physics Blog</a>
+                <div class="tab-group" role="tablist" aria-label="Global Frequency Band">
+                    <button class="tab-btn active global-band-btn" data-band="low">1.584 GHz</button>
+                    <button class="tab-btn global-band-btn" data-band="high">2.45 GHz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         HERO HEADER & SPECIFICATIONS
+         ===================================================================== -->
+    <header class="hero-header">
+        <div class="container">
+            <h1 class="hero-title">
+                Dual-Band (1.584 / 2.45 GHz) <span>Suspended Air-Gap DGS</span> Microstrip Patch Antenna — Interactive 3D &amp; Deep EM Physics Studio
+            </h1>
+            <p class="hero-subtitle">
+                Fabrication-ready 78 × 78 mm dual-band microstrip patch antenna (58 × 50 mm U-slot chamfered patch, W<sub>feed</sub> = 8 mm, G<sub>g</sub> = 1.5 mm) built on two 1.6 mm FR-4 boards (ε<sub>r</sub> = 4.6, tan δ = 0.025) separated by a 2.0 mm air gap with 4× M3 nylon standoffs and a bottom Defected Ground Structure (DGS).
+            </p>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Board &amp; Radiating Patch</div>
+                    <div class="kpi-value">78 × 78 mm | 58 × 50 mm</div>
+                    <div class="kpi-sub">U-Slot • Corner Chamfers • 4× M3 (±34.5 mm)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">5-Layer Suspended Stackup</div>
+                    <div class="kpi-value">2.0 mm Air Gap</div>
+                    <div class="kpi-sub">Dual 1.6 mm FR-4 (ε<sub>r</sub> = 4.6, tan δ = 0.025)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Lower Band (1.584 GHz)</div>
+                    <div class="kpi-value" style="color: #f59e0b;">S11 = -33.75 dB</div>
+                    <div class="kpi-sub">Gain: 2.04 dBi | Dir: 7.344 dBi | Max J: 198.94 A/m</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Upper Band (2.45 GHz)</div>
+                    <div class="kpi-value" style="color: #10b981;">S11 = -29.70 dB</div>
+                    <div class="kpi-sub">Gain: 6.50 dBi | Dir: 7.850 dBi | BW: 2.35–2.53 GHz</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =================================================================
+             SECTION 1 & SECTION 2: 3D STACKUP + CST SURFACE CURRENT STUDIO
+             ================================================================= -->
+        <div id="sec-3d" class="section-heading">
+            <h2>1 &amp; 2. Interactive Visualization Studio — 3D 5-Layer Stackup &amp; CST Surface Current</h2>
+            <span class="section-hint">Drag 3D view to orbit • Explode 5-layer stackup • Load &amp; rotate local CST Surface Current GIF/Images</span>
+        </div>
+
+        <section class="grid-2col">
+            <!-- SECTION 1: 3D INTERACTIVE 5-LAYER STACKUP -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        3D Interactive 5-Layer Stackup
+                        <span class="panel-badge">Exact Top-to-Bottom Order</span>
+                    </div>
+                    <button id="btnAutoRotate3d" class="btn active">Auto-Rotate: ON</button>
+                </div>
+
+                <div id="stage3d" class="canvas-stage">
+                    <canvas id="canvas3d"></canvas>
+                    <div class="stage-hint">Drag to Orbit (Yaw / Pitch) • Scroll or Slider to Zoom</div>
+                </div>
+
+                <div class="panel-controls">
+                    <div class="control-group">
+                        <label class="slider-wrap">
+                            Explode
+                            <input id="explodeSlider" type="range" min="0" max="100" value="35">
+                            <span id="explodeVal" class="val">35%</span>
+                        </label>
+                        <label class="slider-wrap">
+                            Zoom
+                            <input id="zoomSlider" type="range" min="70" max="150" value="105">
+                            <span id="zoomVal" class="val">105%</span>
+                        </label>
+                    </div>
+                    <button id="btnReset3d" class="btn">Reset View</button>
+                </div>
+            </div>
+
+            <!-- SECTION 2: CST SURFACE CURRENT ANIMATION STUDIO -->
+            <div id="sec-current" class="panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        CST Surface Current Animation Studio
+                        <span id="cstPeakBadge" class="panel-badge" style="color:#f59e0b; background:rgba(245,158,11,0.14);">Max: 198.941 A/m</span>
+                    </div>
+                    <div class="tab-group" role="tablist">
+                        <button class="tab-btn active cst-band-btn" data-band="low">1.584 GHz</button>
+                        <button class="tab-btn cst-band-btn" data-band="high">2.45 GHz</button>
+                    </div>
+                </div>
+
+                <div id="stageCst" class="canvas-stage cst-bg">
+                    <canvas id="canvasCst"></canvas>
+
+                    <!-- Rotatable 3D Media Overlay for Local CST GIF/PNG/JPG -->
+                    <div id="cstMediaOverlay" class="media-3d-overlay">
+                        <div id="cstMediaBadge" class="overlay-badge">Local CST Surface Current Loaded</div>
+                        <div id="cstMediaCard" class="media-3d-card">
+                            <img id="cstMediaImg" alt="Loaded Local CST Surface Current">
+                        </div>
+                        <div class="stage-hint light">Drag to Rotate in 3D • Auto-Rotate Supported</div>
+                    </div>
+                </div>
+
+                <div class="panel-controls">
+                    <div class="control-group">
+                        <button id="btnPlayPause" class="btn active">Pause</button>
+                        <label class="slider-wrap">
+                            Phase ωt
+                            <input id="phaseSlider" type="range" min="0" max="360" value="0">
+                            <span id="phaseVal" class="val">0°</span>
+                        </label>
+                    </div>
+                    <button id="btnCstAutoRotate" class="btn">Auto-Rotate 3D: OFF</button>
+                </div>
+
+                <div class="upload-bar">
+                    <div class="control-group">
+                        <label id="lblLoadCurrLow" class="file-btn" title="Load local .gif, .png, or .jpg for 1.584 GHz">
+                            Load 1.584 GHz Current
+                            <input id="inCurrLow" type="file" accept=".gif,.png,.jpg,.jpeg,.webp" style="display:none;">
+                        </label>
+                        <label id="lblLoadCurrHigh" class="file-btn" title="Load local .gif, .png, or .jpg for 2.45 GHz">
+                            Load 2.45 GHz Current
+                            <input id="inCurrHigh" type="file" accept=".gif,.png,.jpg,.jpeg,.webp" style="display:none;">
+                        </label>
+                    </div>
+                    <button id="btnResetCurr" class="btn danger">Reset to Simulated</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 3: UPGRADED DEEP EM PHYSICS — 2D CROSS-SECTION & S11
+             ================================================================= -->
+        <div id="sec-deep-physics" class="section-heading">
+            <h2>3. Deep EM Physics Simulator — 2D Cross-Section EM Field &amp; Return Loss (S11)</h2>
+            <span class="section-hint">Toggle individual physical layers • Scrub Phase ωt to inspect 90° V/I quadrature, Ez cancellation, Ex addition &amp; wave detachment</span>
+        </div>
+
+        <!-- HIGH-ADVANCE 2D CROSS-SECTION SIMULATOR CARD -->
+        <section class="panel" style="margin-bottom: 16px;">
+            <div class="panel-header">
+                <div class="panel-title">
+                    2D Cross-Section Deep EM Physics Engine
+                    <span id="crossBandBadge" class="panel-badge">1.584 GHz Mode</span>
+                </div>
+                <span style="font-size:0.73rem; color:var(--text-secondary); font-family:var(--font-mono);">
+                    TM<sub>10</sub> Cavity • Fringing Decomposition • S = E × H
+                </span>
+            </div>
+
+            <!-- 5 Interactive Deep Physics Toggle Pills (All ON by default) -->
+            <div class="toggle-strip" role="group" aria-label="Deep Physics Visual Layers">
+                <button class="toggle-pill active" data-layer="vi" data-color="amber">
+                    <span class="dot"></span> V / I Standing Wave
+                </button>
+                <button class="toggle-pill active" data-layer="vectors" data-color="emerald">
+                    <span class="dot"></span> Ez / Ex Vector Split
+                </button>
+                <button class="toggle-pill active" data-layer="charges" data-color="rose">
+                    <span class="dot"></span> + / − Charges
+                </button>
+                <button class="toggle-pill active" data-layer="slots" data-color="cyan">
+                    <span class="dot"></span> Magnetic Slots (M<sub>s</sub>)
+                </button>
+                <button class="toggle-pill active" data-layer="detach" data-color="violet">
+                    <span class="dot"></span> Wave Detachment &amp; DGS LC
+                </button>
+            </div>
+
+            <div id="stageCross" class="canvas-stage deep-cross">
+                <canvas id="canvasCross"></canvas>
+            </div>
+
+            <!-- Cross-Section Playback, Phase Scrub & Speed Controls -->
+            <div class="panel-controls">
+                <div class="control-group">
+                    <button id="btnCrossPlayPause" class="btn active">Pause</button>
+                    <label class="slider-wrap">
+                        Phase ωt
+                        <input id="crossPhaseSlider" type="range" min="0" max="360" value="0" style="width: 140px;">
+                        <span id="crossPhaseVal" class="val">0°</span>
+                    </label>
+                </div>
+                <div class="control-group">
+                    <span style="font-size:0.72rem; color:var(--text-secondary);">Speed:</span>
+                    <div class="tab-group" role="tablist" aria-label="Animation Speed">
+                        <button class="tab-btn speed-btn" data-speed="0.5">0.5x</button>
+                        <button class="tab-btn active speed-btn" data-speed="1">1x</button>
+                        <button class="tab-btn speed-btn" data-speed="1.5">1.5x</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Instantaneous Telemetry Bar -->
+            <div class="telemetry-bar">
+                <span class="telemetry-item">Phase ωt: <strong id="telPhase" style="color:#38bdf8;">0°</strong></span>
+                <span class="telemetry-item">cos(ωt) [E / V]: <strong id="telCos" style="color:#f59e0b;">+1.00</strong></span>
+                <span class="telemetry-item">sin(ωt) [H / I]: <strong id="telSin" style="color:#a855f7;">+0.00</strong></span>
+                <span class="telemetry-item">Active Band: <strong id="telBand" style="color:#f59e0b;">1.584 GHz</strong></span>
+                <span class="telemetry-item">Realized Gain: <strong id="telGain" style="color:#10b981;">2.04 dBi</strong></span>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE SIMULATED S11 RETURN LOSS CARD -->
+        <section class="panel" style="margin-bottom: 24px;">
+            <div class="panel-header">
+                <div class="panel-title">
+                    Simulated S11 Return Loss (1.0 – 3.0 GHz)
+                    <span id="s11ActiveReadout" class="panel-badge" style="color:#f59e0b; background:rgba(245,158,11,0.14);">1.584 GHz: -33.75 dB</span>
+                </div>
+                <span style="font-size:0.73rem; color:var(--text-secondary);">Click or hover either dip to switch active band across all panels</span>
+            </div>
+
+            <div id="stageS11" class="canvas-stage s11-stage">
+                <canvas id="canvasS11"></canvas>
+            </div>
+
+            <div class="panel-controls" style="font-size:0.73rem; color:var(--text-secondary);">
+                <span>Lower Band: <strong style="color:#f59e0b;">1.584 GHz (-33.75 dB)</strong></span>
+                <span>Upper Band: <strong style="color:#10b981;">2.43 GHz (-29.70 dB • Wideband 2.35–2.53 GHz)</strong></span>
+                <span>Reference: <strong style="color:#f43f5e;">-10 dB Impedance Bandwidth</strong></span>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 4: 3D FARFIELD RADIATION PATTERN STUDIO
+             ================================================================= -->
+        <div id="sec-farfield" class="section-heading">
+            <h2>4. 3D Farfield Radiation Pattern Studio — Directivity &amp; Realized Gain</h2>
+            <span class="section-hint">CST Studio Suite 3D Farfield View • Load local CST ASCII (.txt/.csv) or Image/GIF — stays 3D rotatable!</span>
+        </div>
+
+        <section class="panel" style="margin-bottom: 24px;">
+            <div class="panel-header">
+                <div class="panel-title">
+                    CST 3D Farfield Pattern
+                    <span id="ffDataBadge" class="panel-badge">Built-in CST Model</span>
+                </div>
+                <div class="control-group">
+                    <div class="tab-group" role="tablist" aria-label="Farfield Band">
+                        <button class="tab-btn active ff-band-btn" data-band="low">1.584 GHz</button>
+                        <button class="tab-btn ff-band-btn" data-band="high">2.45 GHz</button>
+                    </div>
+                    <div class="tab-group" role="tablist" aria-label="Farfield Metric">
+                        <button class="tab-btn active ff-metric-btn" data-metric="dir">Directivity</button>
+                        <button class="tab-btn ff-metric-btn" data-metric="gain">Realized Gain</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stageFarfield" class="canvas-stage farfield-stage">
+                <canvas id="canvasFarfield"></canvas>
+
+                <!-- 3D Rotatable Overlay for Loaded Local Farfield PNG/JPG/GIF -->
+                <div id="ffMediaOverlay" class="media-3d-overlay">
+                    <div id="ffMediaBadge" class="overlay-badge">Local CST Farfield Loaded (3D Rotatable)</div>
+                    <div id="ffMediaCard" class="media-3d-card">
+                        <img id="ffMediaImg" alt="Loaded Local CST Farfield Pattern">
+                    </div>
+                    <div class="stage-hint light">Drag to Rotate in 3D • Scroll/Zoom &amp; Auto-Rotate Active</div>
+                </div>
+
+                <div id="ffCanvasHint" class="stage-hint light">Drag to Orbit 3D Lobe (Yaw / Pitch) • Scroll or Slider to Zoom</div>
+            </div>
+
+            <div class="panel-controls">
+                <div class="control-group">
+                    <button id="btnFfAutoRotate" class="btn active">Auto-Rotate: ON</button>
+                    <label class="slider-wrap">
+                        Zoom
+                        <input id="ffZoomSlider" type="range" min="70" max="150" value="100">
+                        <span id="ffZoomVal" class="val">100%</span>
+                    </label>
+                    <button id="btnFfResetView" class="btn">Reset View</button>
+                </div>
+                <div style="font-size:0.73rem; color:var(--text-secondary); font-family:var(--font-mono);" id="ffSummaryText">
+                    1.584 GHz • Directivity: 7.344 dBi | Realized Gain: 2.04 dBi | Rad. Eff: -5.287 dB
+                </div>
+            </div>
+
+            <div class="upload-bar">
+                <div class="control-group">
+                    <label id="lblFfDirLow" class="file-btn" title="Load CST ASCII .txt/.csv or .png/.jpg/.gif">
+                        Load 1.584 GHz Directivity
+                        <input id="inFfDirLow" type="file" accept=".txt,.csv,.png,.jpg,.jpeg,.gif,.webp" style="display:none;">
+                    </label>
+                    <label id="lblFfDirHigh" class="file-btn" title="Load CST ASCII .txt/.csv or .png/.jpg/.gif">
+                        Load 2.45 GHz Directivity
+                        <input id="inFfDirHigh" type="file" accept=".txt,.csv,.png,.jpg,.jpeg,.gif,.webp" style="display:none;">
+                    </label>
+                    <label id="lblFfGainLow" class="file-btn" title="Load CST ASCII .txt/.csv or .png/.jpg/.gif">
+                        Load 1.584 GHz Gain
+                        <input id="inFfGainLow" type="file" accept=".txt,.csv,.png,.jpg,.jpeg,.gif,.webp" style="display:none;">
+                    </label>
+                    <label id="lblFfGainHigh" class="file-btn" title="Load CST ASCII .txt/.csv or .png/.jpg/.gif">
+                        Load 2.45 GHz Gain
+                        <input id="inFfGainHigh" type="file" accept=".txt,.csv,.png,.jpg,.jpeg,.gif,.webp" style="display:none;">
+                    </label>
+                </div>
+                <button id="btnFfResetData" class="btn danger">Reset Loaded Data</button>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SECTION 5: DEEP TECHNICAL PHYSICS BLOG (2 FOCUSED BLOCKS)
+             ================================================================= -->
+        <div id="sec-blog" class="section-heading">
+            <h2>5. Deep Technical Physics Blog</h2>
+            <span class="section-hint">Publication-grade offline HTML/CSS equations • Cavity standing waves, fringing radiation &amp; 2.0 mm air-gap physics</span>
+        </div>
+
+        <section class="blog-grid">
+            <!-- BLOCK 1: MICROSTRIP PATCH ANTENNA EM PHYSICS -->
+            <article class="blog-block">
+                <span class="blog-tag">Block 1 • Fundamental EM Theory</span>
+                <h3>Microstrip Patch Antenna EM Physics (Structure, Cavity Standing Wave &amp; Fringing Radiation)</h3>
+
+                <h4>1. Structure &amp; 50 Ω Inset Feeding</h4>
+                <p>
+                    A microstrip patch antenna forms an open-walled electromagnetic cavity bounded by a top copper radiating patch and a bottom copper ground plane separated by a dielectric medium. Because the input impedance <em>Z</em><sub>in</sub> = <em>V</em> / <em>I</em> varies from a high value (~150–250 Ω) at the open radiating edge down to 0 Ω at the geometric center, an <strong>inset microstrip feed</strong> (<em>W</em><sub>feed</sub> = 8 mm, <em>G</em><sub>g</sub> = 1.5 mm) recesses the feed point inward to the exact locus where <em>Z</em><sub>in</sub> = 50 Ω, minimizing signal reflection.
+                </p>
+
+                <h4>2. Resonance &amp; Cavity Model Standing Waves</h4>
+                <p>
+                    When the patch length satisfies <em>L</em> ≈ λ<sub>g</sub> / 2, incident RF waves reflect off the open-circuit radiating edges and establish a transverse-magnetic (TM<sub>10</sub>) standing wave. At both open edges, longitudinal current cannot leave the metal (<em>I</em> = 0), forcing oscillating electric charge (+ / −) to accumulate and creating maximum voltage (|<em>V</em>|<sub>max</sub>) and peak vertical <strong>E</strong>-fields. At the exact center, voltage crosses zero—forming a <strong>Virtual Ground (<em>V</em> = 0)</strong>—while surface current reaches <em>I</em><sub>max</sub>. Crucially, voltage/<strong>E</strong>-field (∝ cos ω<em>t</em>) and current/<strong>H</strong>-field (∝ sin ω<em>t</em>) oscillate in <strong>90° temporal quadrature</strong>.
+                </p>
+
+                <h4>3. Fringing Fields, Vector Decomposition &amp; Broadside Radiation</h4>
+                <p>
+                    Near the two open radiating edges, intense electric field lines bow outward into free space before terminating on the ground plane, forming <em>fringing fields</em>. Decomposing these curved fields reveals that the vertical components (<strong>E</strong><sub>z</sub>) at opposite edges point in <strong>opposite directions and cancel out</strong>, whereas the horizontal components (<strong>E</strong><sub>x</sub>) point in the <strong>same direction and add constructively</strong>. In the cavity model, both edges act as coherent <strong>Equivalent Magnetic Current Slots</strong> (<strong>M</strong><sub>s</sub> = −2 n̂ × <strong>E</strong><sub>a</sub>). Every half-cycle, closed field loops pinch off from the reactive near-field and detach upward as propagating broadside radiation carrying real power via the Poynting vector <strong>S</strong> = <strong>E</strong> × <strong>H</strong>.
+                </p>
+
+                <div class="eq-grid">
+                    <div class="eq-box">
+                        <span class="eq-formula">
+                            <span class="math-i">f</span><sub>r</sub> =
+                            <span class="frac">
+                                <span class="num"><span class="math-i">c</span></span>
+                                <span class="den">2 <span class="math-i">L</span><sub>eff</sub> √ε<sub>eff</sub></span>
+                            </span>
+                        </span>
+                        <span class="eq-label">Resonant Frequency</span>
+                    </div>
+
+                    <div class="eq-box">
+                        <span class="eq-formula">
+                            ε<sub>eff</sub> =
+                            <span class="frac"><span class="num">ε<sub>r</sub> + 1</span><span class="den">2</span></span>
+                            +
+                            <span class="frac"><span class="num">ε<sub>r</sub> − 1</span><span class="den">2</span></span>
+                            (1 + 12<span class="frac"><span class="num"><span class="math-i">h</span></span><span class="den"><span class="math-i">W</span></span></span>)<sup>−1/2</sup>
+                        </span>
+                        <span class="eq-label">Effective Permittivity</span>
+                    </div>
+
+                    <div class="eq-box">
+                        <span class="eq-formula">
+                            <span class="vec">S</span> = <span class="vec">E</span> × <span class="vec">H</span>
+                            &nbsp;|&nbsp;
+                            <span class="vec">M</span><sub>s</sub> = −2 n̂ × <span class="vec">E</span><sub>a</sub>
+                        </span>
+                        <span class="eq-label">Poynting Vector &amp; Magnetic Slot</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BLOCK 2: THE 2.0 MM AIR-GAP ADVANTAGE -->
+            <article class="blog-block">
+                <span class="blog-tag emerald">Block 2 • Suspended-Substrate Physics</span>
+                <h3>The 2.0 mm Air-Gap Advantage (Suspended-Substrate Physics)</h3>
+
+                <h4 class="emerald">1. Composite Effective Permittivity Reduction</h4>
+                <p>
+                    Inserting a <strong>2.0 mm air layer</strong> (ε<sub>air</sub> = 1.0) between two 1.6 mm FR-4 boards (ε<sub>sub</sub> = 4.6) transforms the cavity beneath the patch into a series-capacitance dielectric stackup. Because the low-permittivity air layer dominates the series capacitance, the composite effective permittivity drops sharply from ~4.3 down to <strong>ε<sub>eff</sub> ≈ 1.53</strong>. This expands the guided wavelength λ<sub>g</sub> and relaxes electric-field confinement, enlarging the effective radiating fringing aperture.
+                </p>
+
+                <h4 class="emerald">2. Dielectric Loss Dilution &amp; Wideband Q-Factor Reduction</h4>
+                <p>
+                    Conventional FR-4 exhibits a high loss tangent (tan δ = 0.025) that converts stored cavity energy into heat. With the 2.0 mm air gap, the majority of the electric-field energy resides inside lossless air (tan δ<sub>air</sub> = 0), drastically diluting the effective loss tangent and elevating radiation efficiency (−1.065 dB at 2.45 GHz). Simultaneously, increasing the total cavity height to <em>h</em><sub>total</sub> = <em>h</em><sub>sub</sub> + <em>h</em><sub>air</sub> = 3.6 mm while lowering ε<sub>eff</sub> lowers the cavity quality factor <em>Q</em>, expanding the upper-band −10 dB impedance bandwidth across <strong>2.35–2.53 GHz</strong>.
+                </p>
+
+                <h4 class="emerald">3. Surface-Wave Suppression, High Gain &amp; DGS Matching</h4>
+                <p>
+                    Lower effective permittivity suppresses substrate-bound TM surface waves that otherwise diffract off board edges and degrade radiation patterns. Together with the expanded fringing aperture, this lifts broadside <strong>Realized Gain to 6.50 dBi</strong> (Directivity <strong>7.850 dBi</strong>) at 2.45 GHz. Meanwhile, the bottom <strong>Defected Ground Structure (DGS)</strong> forces ground return currents to detour around the slot, introducing a parallel resonant tank (<strong>L<sub>DGS</sub> ∥ C<sub>DGS</sub></strong>) that refines dual-band impedance matching down to <strong>−33.75 dB</strong> (1.584 GHz) and <strong>−29.70 dB</strong> (2.43 GHz).
+                </p>
+
+                <div class="eq-grid">
+                    <div class="eq-box">
+                        <span class="eq-formula">
+                            ε<sub>eff</sub> =
+                            <span class="frac">
+                                <span class="num">ε<sub>sub</sub> · (<span class="math-i">h</span><sub>sub</sub> + <span class="math-i">h</span><sub>air</sub>)</span>
+                                <span class="den"><span class="math-i">h</span><sub>sub</sub> + ε<sub>sub</sub> · <span class="math-i">h</span><sub>air</sub></span>
+                            </span>
+                            ≈ 1.53
+                        </span>
+                        <span class="eq-label">Series-Capacitance ε<sub>eff</sub></span>
+                    </div>
+
+                    <div class="eq-box">
+                        <span class="eq-formula">
+                            tan δ<sub>eff</sub> = tan δ<sub>sub</sub> ·
+                            <span class="frac">
+                                <span class="num"><span class="math-i">h</span><sub>sub</sub></span>
+                                <span class="den"><span class="math-i">h</span><sub>sub</sub> + ε<sub>sub</sub> · <span class="math-i">h</span><sub>air</sub></span>
+                            </span>
+                        </span>
+                        <span class="eq-label">Diluted Loss Tangent</span>
+                    </div>
+
+                    <div class="eq-box">
+                        <span class="eq-formula">
+                            BW ∝
+                            <span class="frac"><span class="num"><span class="math-i">h</span><sub>total</sub></span><span class="den">λ<sub>0</sub></span></span>
+                            ·
+                            <span class="frac"><span class="num">1</span><span class="den">ε<sub>eff</sub></span></span>
+                            &nbsp;|&nbsp;
+                            <span class="math-i">Z</span><sub>DGS</sub> = <span class="math-i">jωL</span><sub>DGS</sub> ∥
+                            <span class="frac"><span class="num">1</span><span class="den"><span class="math-i">jωC</span><sub>DGS</sub></span></span>
+                        </span>
+                        <span class="eq-label">Bandwidth &amp; DGS Tank</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        Dual-Band (1.584 / 2.45 GHz) Suspended Air-Gap DGS Microstrip Patch Antenna • 100% Offline-Ready Interactive 3D &amp; Deep EM Physics Studio
+    </footer>
+
+    <!-- =====================================================================
+         PURE JAVASCRIPT ENGINE (60FPS, ZERO EXTERNAL LIBRARIES)
+         ===================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            /* -----------------------------------------------------------------
+               1. SHARED ANTENNA SPECIFICATIONS & SIMULATION STATE
+               ----------------------------------------------------------------- */
+            const BANDS = {
+                low: {
+                    label: "1.584 GHz",
+                    dipFreq: 1.584,
+                    s11: -33.75,
+                    dir: 7.344,
+                    gain: 2.04,
+                    radEff: "-5.287 dB",
+                    totEff: "-5.303 dB",
+                    maxJ: "198.941 A/m",
+                    color: "#f59e0b"
+                },
+                high: {
+                    label: "2.45 GHz",
+                    dipFreq: 2.43,
+                    s11: -29.70,
+                    dir: 7.850,
+                    gain: 6.50,
+                    radEff: "-1.065 dB",
+                    totEff: "-1.191 dB",
+                    maxJ: "72.4612 A/m",
+                    color: "#10b981"
+                }
+            };
+
+            const state = {
+                band: "low",           // "low" | "high"
+                ffMetric: "dir",       // "dir" | "gain"
+                playing: true,
+                speed: 1.0,
+                phase: 0,              // radians [0, 2*PI)
+                lastTime: 0,
+
+                // Deep Physics Cross-Section Toggles (All ON by default)
+                layers: {
+                    vi: true,
+                    vectors: true,
+                    charges: true,
+                    slots: true,
+                    detach: true
+                },
+
+                // Section 1: 3D Stackup Camera
+                autoRotate3d: true,
+                yaw3d: -0.62,
+                pitch3d: 0.46,
+                explode: 0.35,
+                zoom3d: 1.05,
+                drag3d: false,
+                dx3d: 0, dy3d: 0,
+
+                // Section 2: CST Surface Current
+                cstAutoRotate: false,
+                cstYaw: 0,
+                cstPitch: 0,
+                dragCst: false,
+                dxCst: 0, dyCst: 0,
+                loadedCurrent: { low: null, high: null }, // { url, name }
+
+                // Section 3: S11 Hover
+                hoverFreq: null,
+
+                // Section 4: 3D Farfield Camera & Loaders
+                ffAutoRotate: true,
+                ffYaw: 0.55,
+                ffPitch: 0.32,
+                ffZoom: 1.0,
+                dragFf: false,
+                dxFf: 0, dyFf: 0,
+                loadedFarfield: {
+                    low_dir: null,
+                    high_dir: null,
+                    low_gain: null,
+                    high_gain: null
+                }
+            };
+
+            /* -----------------------------------------------------------------
+               2. CANVAS & DOM REFERENCES
+               ----------------------------------------------------------------- */
+            const canvas3d = document.getElementById("canvas3d"), ctx3d = canvas3d.getContext("2d"), stage3d = document.getElementById("stage3d");
+            const canvasCst = document.getElementById("canvasCst"), ctxCst = canvasCst.getContext("2d"), stageCst = document.getElementById("stageCst");
+            const canvasCross = document.getElementById("canvasCross"), ctxCross = canvasCross.getContext("2d"), stageCross = document.getElementById("stageCross");
+            const canvasS11 = document.getElementById("canvasS11"), ctxS11 = canvasS11.getContext("2d"), stageS11 = document.getElementById("stageS11");
+            const canvasFf = document.getElementById("canvasFarfield"), ctxFf = canvasFf.getContext("2d"), stageFf = document.getElementById("stageFarfield");
+
+            const dims = {
+                c3d: { w: 600, h: 430 },
+                cst: { w: 600, h: 430 },
+                cross: { w: 960, h: 500 },
+                s11: { w: 960, h: 320 },
+                ff: { w: 960, h: 460 }
+            };
+
+            // Controls & Readouts
+            const btnAutoRotate3d = document.getElementById("btnAutoRotate3d");
+            const explodeSlider = document.getElementById("explodeSlider"), explodeVal = document.getElementById("explodeVal");
+            const zoomSlider = document.getElementById("zoomSlider"), zoomVal = document.getElementById("zoomVal");
+            const btnReset3d = document.getElementById("btnReset3d");
+
+            const btnPlayPause = document.getElementById("btnPlayPause");
+            const phaseSlider = document.getElementById("phaseSlider"), phaseVal = document.getElementById("phaseVal");
+            const btnCstAutoRotate = document.getElementById("btnCstAutoRotate");
+            const cstPeakBadge = document.getElementById("cstPeakBadge");
+            const cstMediaOverlay = document.getElementById("cstMediaOverlay");
+            const cstMediaCard = document.getElementById("cstMediaCard");
+            const cstMediaImg = document.getElementById("cstMediaImg");
+            const cstMediaBadge = document.getElementById("cstMediaBadge");
+
+            const crossBandBadge = document.getElementById("crossBandBadge");
+            const btnCrossPlayPause = document.getElementById("btnCrossPlayPause");
+            const crossPhaseSlider = document.getElementById("crossPhaseSlider"), crossPhaseVal = document.getElementById("crossPhaseVal");
+            const telPhase = document.getElementById("telPhase"), telCos = document.getElementById("telCos"), telSin = document.getElementById("telSin");
+            const telBand = document.getElementById("telBand"), telGain = document.getElementById("telGain");
+            const s11ActiveReadout = document.getElementById("s11ActiveReadout");
+
+            const btnFfAutoRotate = document.getElementById("btnFfAutoRotate");
+            const ffZoomSlider = document.getElementById("ffZoomSlider"), ffZoomVal = document.getElementById("ffZoomVal");
+            const btnFfResetView = document.getElementById("btnFfResetView");
+            const ffDataBadge = document.getElementById("ffDataBadge");
+            const ffSummaryText = document.getElementById("ffSummaryText");
+            const ffMediaOverlay = document.getElementById("ffMediaOverlay");
+            const ffMediaCard = document.getElementById("ffMediaCard");
+            const ffMediaImg = document.getElementById("ffMediaImg");
+            const ffMediaBadge = document.getElementById("ffMediaBadge");
+            const ffCanvasHint = document.getElementById("ffCanvasHint");
+
+            /* -----------------------------------------------------------------
+               3. HIGH-DPI RESIZE HANDLER
+               ----------------------------------------------------------------- */
+            function setupCanvas(canvas, ctx, container, target) {
+                const rect = container.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                target.w = Math.max(220, rect.width);
+                target.h = Math.max(200, rect.height);
+                canvas.width = Math.round(target.w * dpr);
+                canvas.height = Math.round(target.h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function resizeAll() {
+                setupCanvas(canvas3d, ctx3d, stage3d, dims.c3d);
+                setupCanvas(canvasCst, ctxCst, stageCst, dims.cst);
+                setupCanvas(canvasCross, ctxCross, stageCross, dims.cross);
+                setupCanvas(canvasS11, ctxS11, stageS11, dims.s11);
+                setupCanvas(canvasFf, ctxFf, stageFf, dims.ff);
+            }
+            window.addEventListener("resize", resizeAll);
+
+            /* -----------------------------------------------------------------
+               4. GLOBAL SYNC & EVENT BINDINGS
+               ----------------------------------------------------------------- */
+            function updateBandUI() {
+                const b = BANDS[state.band];
+                document.querySelectorAll(".global-band-btn, .cst-band-btn, .ff-band-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.band === state.band);
+                });
+                document.querySelectorAll(".ff-metric-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.metric === state.ffMetric);
+                });
+
+                cstPeakBadge.textContent = "Max: " + b.maxJ;
+                cstPeakBadge.style.color = b.color;
+                cstPeakBadge.style.background = state.band === "low" ? "rgba(245,158,11,0.14)" : "rgba(16,185,129,0.14)";
+
+                crossBandBadge.textContent = b.label + " Mode";
+                telBand.textContent = b.label;
+                telBand.style.color = b.color;
+                telGain.textContent = b.gain.toFixed(2) + " dBi";
+
+                s11ActiveReadout.textContent = b.dipFreq + " GHz: " + b.s11.toFixed(2) + " dB";
+                s11ActiveReadout.style.color = b.color;
+                s11ActiveReadout.style.background = state.band === "low" ? "rgba(245,158,11,0.14)" : "rgba(16,185,129,0.14)";
+
+                ffSummaryText.textContent = `${b.label} • Directivity: ${b.dir.toFixed(3)} dBi | Realized Gain: ${b.gain.toFixed(2)} dBi | Rad. Eff: ${b.radEff}`;
+
+                syncCurrentOverlay();
+                syncFarfieldOverlay();
+            }
+
+            document.querySelectorAll(".global-band-btn, .cst-band-btn, .ff-band-btn").forEach(btn => {
+                btn.addEventListener("click", () => { state.band = btn.dataset.band; updateBandUI(); });
+            });
+            document.querySelectorAll(".ff-metric-btn").forEach(btn => {
+                btn.addEventListener("click", () => { state.ffMetric = btn.dataset.metric; updateBandUI(); });
+            });
+
+            // Sync Play/Pause across both controls
+            function togglePlayPause() {
+                state.playing = !state.playing;
+                const txt = state.playing ? "Pause" : "Play";
+                btnPlayPause.textContent = txt;
+                btnCrossPlayPause.textContent = txt;
+                btnPlayPause.classList.toggle("active", state.playing);
+                btnCrossPlayPause.classList.toggle("active", state.playing);
+            }
+            btnPlayPause.addEventListener("click", togglePlayPause);
+            btnCrossPlayPause.addEventListener("click", togglePlayPause);
+
+            function setPhaseDeg(deg) {
+                state.phase = ((deg % 360) * Math.PI) / 180;
+                const d = Math.round(deg) % 360;
+                phaseSlider.value = d; phaseVal.textContent = d + "°";
+                crossPhaseSlider.value = d; crossPhaseVal.textContent = d + "°";
+            }
+            phaseSlider.addEventListener("input", e => setPhaseDeg(parseFloat(e.target.value)));
+            crossPhaseSlider.addEventListener("input", e => setPhaseDeg(parseFloat(e.target.value)));
+
+            // Speed buttons
+            document.querySelectorAll(".speed-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.speed = parseFloat(btn.dataset.speed);
+                    document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+                });
+            });
+
+            // Deep Physics Layer Toggle Pills
+            document.querySelectorAll(".toggle-pill").forEach(pill => {
+                pill.addEventListener("click", () => {
+                    const key = pill.dataset.layer;
+                    state.layers[key] = !state.layers[key];
+                    pill.classList.toggle("active", state.layers[key]);
+                });
+            });
+
+            // Helper: Orbit Drag Binding
+            function bindOrbit(el, onStart, onMove, onEnd, onWheel) {
+                el.addEventListener("mousedown", e => onStart(e.clientX, e.clientY));
+                window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+                window.addEventListener("mouseup", onEnd);
+                el.addEventListener("touchstart", e => { if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                el.addEventListener("touchmove", e => { if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+                el.addEventListener("touchend", onEnd);
+                if (onWheel) el.addEventListener("wheel", onWheel, { passive: false });
+            }
+
+            // Section 1 Controls
+            btnAutoRotate3d.addEventListener("click", () => {
+                state.autoRotate3d = !state.autoRotate3d;
+                btnAutoRotate3d.classList.toggle("active", state.autoRotate3d);
+                btnAutoRotate3d.textContent = state.autoRotate3d ? "Auto-Rotate: ON" : "Auto-Rotate: OFF";
+            });
+            explodeSlider.addEventListener("input", e => { state.explode = parseFloat(e.target.value) / 100; explodeVal.textContent = e.target.value + "%"; });
+            zoomSlider.addEventListener("input", e => { state.zoom3d = parseFloat(e.target.value) / 100; zoomVal.textContent = e.target.value + "%"; });
+            btnReset3d.addEventListener("click", () => {
+                state.yaw3d = -0.62; state.pitch3d = 0.46; state.explode = 0.35; state.zoom3d = 1.05;
+                explodeSlider.value = 35; explodeVal.textContent = "35%";
+                zoomSlider.value = 105; zoomVal.textContent = "105%";
+            });
+            bindOrbit(canvas3d,
+                (x, y) => { state.drag3d = true; state.dx3d = x; state.dy3d = y; state.autoRotate3d = false; btnAutoRotate3d.classList.remove("active"); btnAutoRotate3d.textContent = "Auto-Rotate: OFF"; },
+                (x, y) => { if (!state.drag3d) return; state.yaw3d += (x - state.dx3d) * 0.0085; state.pitch3d = Math.max(-0.25, Math.min(1.25, state.pitch3d + (y - state.dy3d) * 0.0075)); state.dx3d = x; state.dy3d = y; },
+                () => { state.drag3d = false; },
+                e => { e.preventDefault(); state.zoom3d = Math.max(0.7, Math.min(1.5, state.zoom3d - e.deltaY * 0.0008)); const p = Math.round(state.zoom3d * 100); zoomSlider.value = p; zoomVal.textContent = p + "%"; }
+            );
+
+            // Section 2 Controls & Local CST Surface Current Loaders
+            btnCstAutoRotate.addEventListener("click", () => {
+                state.cstAutoRotate = !state.cstAutoRotate;
+                btnCstAutoRotate.classList.toggle("active", state.cstAutoRotate);
+                btnCstAutoRotate.textContent = state.cstAutoRotate ? "Auto-Rotate 3D: ON" : "Auto-Rotate 3D: OFF";
+            });
+            function syncCurrentOverlay() {
+                const item = state.loadedCurrent[state.band];
+                if (item) {
+                    cstMediaImg.src = item.url;
+                    cstMediaBadge.textContent = `${BANDS[state.band].label} Local CST: ${item.name}`;
+                    cstMediaOverlay.style.display = "flex";
+                } else {
+                    cstMediaOverlay.style.display = "none";
+                }
+            }
+            function handleCurrentFile(file, bandKey, lblEl) {
+                if (!file) return;
+                const url = URL.createObjectURL(file);
+                state.loadedCurrent[bandKey] = { url, name: file.name };
+                lblEl.classList.add("loaded");
+                state.band = bandKey;
+                updateBandUI();
+            }
+            document.getElementById("inCurrLow").addEventListener("change", e => handleCurrentFile(e.target.files[0], "low", document.getElementById("lblLoadCurrLow")));
+            document.getElementById("inCurrHigh").addEventListener("change", e => handleCurrentFile(e.target.files[0], "high", document.getElementById("lblLoadCurrHigh")));
+            document.getElementById("btnResetCurr").addEventListener("click", () => {
+                state.loadedCurrent = { low: null, high: null };
+                state.cstYaw = 0; state.cstPitch = 0;
+                document.getElementById("lblLoadCurrLow").classList.remove("loaded");
+                document.getElementById("lblLoadCurrHigh").classList.remove("loaded");
+                document.getElementById("inCurrLow").value = "";
+                document.getElementById("inCurrHigh").value = "";
+                syncCurrentOverlay();
+            });
+            bindOrbit(stageCst,
+                (x, y) => { state.dragCst = true; state.dxCst = x; state.dyCst = y; state.cstAutoRotate = false; btnCstAutoRotate.classList.remove("active"); btnCstAutoRotate.textContent = "Auto-Rotate 3D: OFF"; },
+                (x, y) => { if (!state.dragCst) return; state.cstYaw += (x - state.dxCst) * 0.45; state.cstPitch = Math.max(-55, Math.min(55, state.cstPitch - (y - state.dyCst) * 0.35)); state.dxCst = x; state.dyCst = y; },
+                () => { state.dragCst = false; }
+            );
+
+            // Section 4 Controls & 4 Dedicated Farfield Loaders
+            btnFfAutoRotate.addEventListener("click", () => {
+                state.ffAutoRotate = !state.ffAutoRotate;
+                btnFfAutoRotate.classList.toggle("active", state.ffAutoRotate);
+                btnFfAutoRotate.textContent = state.ffAutoRotate ? "Auto-Rotate: ON" : "Auto-Rotate: OFF";
+            });
+            ffZoomSlider.addEventListener("input", e => { state.ffZoom = parseFloat(e.target.value) / 100; ffZoomVal.textContent = e.target.value + "%"; });
+            btnFfResetView.addEventListener("click", () => {
+                state.ffYaw = 0.55; state.ffPitch = 0.32; state.ffZoom = 1.0;
+                ffZoomSlider.value = 100; ffZoomVal.textContent = "100%";
+            });
+            function currentFfKey() { return `${state.band}_${state.ffMetric}`; }
+            function syncFarfieldOverlay() {
+                const item = state.loadedFarfield[currentFfKey()];
+                const metricLabel = state.ffMetric === "dir" ? "Directivity" : "Realized Gain";
+                if (item && item.type === "image") {
+                    ffMediaImg.src = item.url;
+                    ffMediaBadge.textContent = `Loaded CST ${BANDS[state.band].label} ${metricLabel}: ${item.name}`;
+                    ffMediaOverlay.style.display = "flex";
+                    ffCanvasHint.style.display = "none";
+                    ffDataBadge.textContent = `User Image: ${item.name}`;
+                    ffDataBadge.style.color = "#10b981";
+                } else if (item && item.type === "ascii") {
+                    ffMediaOverlay.style.display = "none";
+                    ffCanvasHint.style.display = "block";
+                    ffDataBadge.textContent = `User 3D ASCII Mesh: ${item.name}`;
+                    ffDataBadge.style.color = "#10b981";
+                } else {
+                    ffMediaOverlay.style.display = "none";
+                    ffCanvasHint.style.display = "block";
+                    ffDataBadge.textContent = "Built-in CST Model";
+                    ffDataBadge.style.color = "#38bdf8";
+                }
+            }
+            function parseCstFarfieldAscii(text) {
+                const lines = text.split(/\r?\n/);
+                const map = new Map();
+                let minVal = Infinity, maxVal = -Infinity;
+                for (const ln of lines) {
+                    const trimmed = ln.trim();
+                    if (!trimmed || /^[^\d\-+]/.test(trimmed)) continue;
+                    const cols = trimmed.split(/[\s,;]+/).map(Number);
+                    if (cols.length >= 3 && !isNaN(cols[0]) && !isNaN(cols[1]) && !isNaN(cols[2])) {
+                        const th = Math.round(cols[0]), ph = Math.round(cols[1]) % 360, val = cols[2];
+                        map.set(`${th}_${ph}`, val);
+                        if (val < minVal) minVal = val;
+                        if (val > maxVal) maxVal = val;
+                    }
+                }
+                return map.size >= 12 ? { map, minVal, maxVal } : null;
+            }
+            function handleFarfieldFile(file, bandKey, metricKey, lblEl) {
+                if (!file) return;
+                const key = `${bandKey}_${metricKey}`, ext = file.name.split(".").pop().toLowerCase();
+                if (["txt", "csv"].includes(ext)) {
+                    const reader = new FileReader();
+                    reader.onload = ev => {
+                        const parsed = parseCstFarfieldAscii(ev.target.result);
+                        if (parsed) {
+                            state.loadedFarfield[key] = { type: "ascii", data: parsed, name: file.name };
+                            lblEl.classList.add("loaded");
+                            state.band = bandKey; state.ffMetric = metricKey; updateBandUI();
+                        }
+                    };
+                    reader.readAsText(file);
+                } else {
+                    const url = URL.createObjectURL(file);
+                    state.loadedFarfield[key] = { type: "image", url, name: file.name };
+                    lblEl.classList.add("loaded");
+                    state.band = bandKey; state.ffMetric = metricKey; updateBandUI();
+                }
+            }
+            document.getElementById("inFfDirLow").addEventListener("change", e => handleFarfieldFile(e.target.files[0], "low", "dir", document.getElementById("lblFfDirLow")));
+            document.getElementById("inFfDirHigh").addEventListener("change", e => handleFarfieldFile(e.target.files[0], "high", "dir", document.getElementById("lblFfDirHigh")));
+            document.getElementById("inFfGainLow").addEventListener("change", e => handleFarfieldFile(e.target.files[0], "low", "gain", document.getElementById("lblFfGainLow")));
+            document.getElementById("inFfGainHigh").addEventListener("change", e => handleFarfieldFile(e.target.files[0], "high", "gain", document.getElementById("lblFfGainHigh")));
+            document.getElementById("btnFfResetData").addEventListener("click", () => {
+                state.loadedFarfield = { low_dir: null, high_dir: null, low_gain: null, high_gain: null };
+                ["lblFfDirLow", "lblFfDirHigh", "lblFfGainLow", "lblFfGainHigh"].forEach(id => document.getElementById(id).classList.remove("loaded"));
+                ["inFfDirLow", "inFfDirHigh", "inFfGainLow", "inFfGainHigh"].forEach(id => document.getElementById(id).value = "");
+                syncFarfieldOverlay();
+            });
+            bindOrbit(stageFf,
+                (x, y) => { state.dragFf = true; state.dxFf = x; state.dyFf = y; state.ffAutoRotate = false; btnFfAutoRotate.classList.remove("active"); btnFfAutoRotate.textContent = "Auto-Rotate: OFF"; },
+                (x, y) => { if (!state.dragFf) return; state.ffYaw += (x - state.dxFf) * 0.009; state.ffPitch = Math.max(-1.1, Math.min(1.1, state.ffPitch + (y - state.dyFf) * 0.008)); state.dxFf = x; state.dyFf = y; },
+                () => { state.dragFf = false; },
+                e => { e.preventDefault(); state.ffZoom = Math.max(0.7, Math.min(1.5, state.ffZoom - e.deltaY * 0.0008)); const p = Math.round(state.ffZoom * 100); ffZoomSlider.value = p; ffZoomVal.textContent = p + "%"; }
+            );
+
+            /* -----------------------------------------------------------------
+               5. SHARED DRAWING UTILITIES
+               ----------------------------------------------------------------- */
+            function drawArrow2D(ctx, x1, y1, x2, y2, color, lw, headLen, glow, dashed) {
+                const dx = x2 - x1, dy = y2 - y1;
+                if (Math.hypot(dx, dy) < 2) return;
+                const ang = Math.atan2(dy, dx);
+                ctx.save();
+                ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round";
+                if (glow) { ctx.shadowColor = color; ctx.shadowBlur = 9; }
+                if (dashed) ctx.setLineDash([4, 3]);
+                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.beginPath();
+                ctx.moveTo(x2, y2);
+                ctx.lineTo(x2 - headLen * Math.cos(ang - 0.5), y2 - headLen * Math.sin(ang - 0.5));
+                ctx.lineTo(x2 - headLen * Math.cos(ang + 0.5), y2 - headLen * Math.sin(ang + 0.5));
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
+            }
+
+            function cstColor(t) {
+                const v = Math.max(0, Math.min(1, t));
+                let r = 0, g = 0, b = 0;
+                if (v < 0.25) { r = 0; g = Math.round(255 * (v / 0.25)); b = 255; }
+                else if (v < 0.5) { r = 0; g = 255; b = Math.round(255 * (1 - (v - 0.25) / 0.25)); }
+                else if (v < 0.75) { r = Math.round(255 * ((v - 0.5) / 0.25)); g = 255; b = 0; }
+                else { r = 255; g = Math.round(255 * (1 - (v - 0.75) / 0.25)); b = 0; }
+                return `rgb(${r},${g},${b})`;
+            }
+
+            /* =================================================================
+               RENDERER 1: 3D INTERACTIVE 5-LAYER STACKUP
+               ================================================================= */
+            function render3D() {
+                const W = dims.c3d.w, H = dims.c3d.h, ctx = ctx3d;
+                ctx.clearRect(0, 0, W, H);
+                const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, W * 0.7);
+                bg.addColorStop(0, "#111e36"); bg.addColorStop(1, "#060b14");
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+                const scale = Math.min(W, H) * 0.0043 * state.zoom3d;
+                const cx = W * 0.43, cy = H * 0.56;
+                const cosY = Math.cos(state.yaw3d), sinY = Math.sin(state.yaw3d);
+                const cosP = Math.cos(state.pitch3d), sinP = Math.sin(state.pitch3d);
+
+                function proj(x, y, z) {
+                    const x1 = x * cosY - y * sinY, y1 = x * sinY + y * cosY;
+                    const y2 = y1 * sinP - z * cosP, z2 = y1 * cosP + z * sinP;
+                    const persp = 520 / (520 + z2 * 1.15);
+                    return { x: cx + x1 * scale * persp, y: cy + y2 * scale * persp, depth: z2 };
+                }
+                function drawBox(xMin, xMax, yMin, yMax, zBot, zTop, topCol, s1, s2, stroke) {
+                    const p = [
+                        proj(xMin, yMin, zBot), proj(xMax, yMin, zBot), proj(xMax, yMax, zBot), proj(xMin, yMax, zBot),
+                        proj(xMin, yMin, zTop), proj(xMax, yMin, zTop), proj(xMax, yMax, zTop), proj(xMin, yMax, zTop)
+                    ];
+                    const faces = [
+                        { idx: [0, 1, 5, 4], col: s1 }, { idx: [1, 2, 6, 5], col: s2 },
+                        { idx: [2, 3, 7, 6], col: s1 }, { idx: [3, 0, 4, 7], col: s2 },
+                        { idx: [4, 5, 6, 7], col: topCol }
+                    ];
+                    faces.sort((a, b) => b.idx.reduce((s, i) => s + p[i].depth, 0) - a.idx.reduce((s, i) => s + p[i].depth, 0));
+                    faces.forEach(f => {
+                        ctx.beginPath(); ctx.moveTo(p[f.idx[0]].x, p[f.idx[0]].y);
+                        for (let i = 1; i < 4; i++) ctx.lineTo(p[f.idx[i]].x, p[f.idx[i]].y);
+                        ctx.closePath(); ctx.fillStyle = f.col; ctx.fill();
+                        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 0.8; ctx.stroke(); }
+                    });
+                }
+                function drawPoly(pts, z, fill, stroke, lw = 1) {
+                    ctx.beginPath();
+                    pts.forEach((pt, i) => { const q = proj(pt[0], pt[1], z); if (i === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); });
+                    ctx.closePath();
+                    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+                }
+
+                const ex = state.explode * 22;
+                const zBot0 = -18 - ex * 1.4, zBot1 = zBot0 + 4.2;
+                const zGnd = zBot1 + 0.6 + ex * 0.25;
+                const zTop0 = zGnd + 6.5 + ex * 1.05, zTop1 = zTop0 + 4.2;
+                const zPatch = zTop1 + 0.7 + ex * 0.35;
+                const m3 = [[-34.5, -34.5], [34.5, -34.5], [34.5, 34.5], [-34.5, 34.5]];
+
+                // 5. Lower FR-4
+                drawBox(-39, 39, -39, 39, zBot0, zBot1, "#991b1b", "#7f1d1d", "#5c1414", "rgba(254,202,202,0.22)");
+                // 4. Copper Ground Plane + DGS
+                drawBox(-39, 39, -39, 39, zGnd - 0.5, zGnd + 0.5, "#ca8a04", "#a16207", "#854d0e", "rgba(254,240,138,0.3)");
+                drawPoly([[-12, -3.5], [12, -3.5], [12, 3.5], [-12, 3.5]], zGnd + 0.6, "#1e1b4b", "#a855f7", 1.5);
+                // 3. 2.0 mm Air Gap + 4 M3 Standoffs
+                drawPoly([[-39, -39], [39, -39], [39, 39], [-39, 39]], (zGnd + zTop0) / 2, "rgba(56,189,248,0.07)", "rgba(56,189,248,0.35)", 1);
+                m3.forEach(([mx, my]) => {
+                    const p1 = proj(mx, my, zGnd + 0.5), p2 = proj(mx, my, zTop0);
+                    ctx.save(); ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = Math.max(3, 3.5 * state.zoom3d); ctx.lineCap = "round";
+                    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); ctx.restore();
+                });
+                // 2. Upper FR-4
+                drawBox(-39, 39, -39, 39, zTop0, zTop1, "#b91c1c", "#991b1b", "#7f1d1d", "rgba(254,202,202,0.25)");
+                m3.forEach(([mx, my]) => {
+                    const c = proj(mx, my, zTop1 + 0.2);
+                    ctx.beginPath(); ctx.arc(c.x, c.y, 3.1 * scale * 0.45, 0, Math.PI * 2);
+                    ctx.fillStyle = "#f1f5f9"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1; ctx.stroke();
+                });
+                // 1. Copper Patch (U-Slot, Chamfers, Inset Feed)
+                const ch = 6.5;
+                drawPoly([[-29 + ch, -25], [29, -25], [29, 25 - ch], [29 - ch, 25], [-29, 25], [-29, -25 + ch]], zPatch, "#eab308", "#fef08a", 1.2);
+                drawPoly([[-5.5, 6], [-4, 6], [-4, 25.5], [-5.5, 25.5]], zPatch + 0.15, "#b91c1c", null);
+                drawPoly([[4, 6], [5.5, 6], [5.5, 25.5], [4, 25.5]], zPatch + 0.15, "#b91c1c", null);
+                drawPoly([[-4, 6], [4, 6], [4, 39], [-4, 39]], zPatch + 0.2, "#facc15", "#fef08a", 1);
+                drawPoly([[-10, -14], [-7.5, -14], [-7.5, 3], [-10, 3]], zPatch + 0.25, "#b91c1c", null);
+                drawPoly([[7.5, -14], [10, -14], [10, 3], [7.5, 3]], zPatch + 0.25, "#b91c1c", null);
+                drawPoly([[-10, 0.5], [10, 0.5], [10, 3], [-10, 3]], zPatch + 0.25, "#b91c1c", null);
+
+                // Broadside Radiation Rings
+                const radRgb = state.band === "high" ? "16, 185, 129" : "245, 158, 11";
+                for (let i = 0; i < 3; i++) {
+                    const prog = ((state.phase / (Math.PI * 2)) + i / 3) % 1;
+                    const wz = zPatch + 6 + prog * 36, wr = 12 + prog * 26;
+                    const alpha = Math.sin(prog * Math.PI) * (state.band === "high" ? 0.88 : 0.65);
+                    ctx.save(); ctx.strokeStyle = `rgba(${radRgb},${alpha})`; ctx.lineWidth = state.band === "high" ? 2.2 : 1.6;
+                    ctx.beginPath();
+                    for (let a = 0; a <= 24; a++) {
+                        const th = (a / 24) * Math.PI * 2, pt = proj(Math.cos(th) * wr, Math.sin(th) * wr, wz);
+                        if (a === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+                    }
+                    ctx.closePath(); ctx.stroke(); ctx.restore();
+                }
+
+                // Right-side Callout Labels
+                const labelX = W - 12;
+                [
+                    { z: zPatch, text: "1. Copper Patch (U-Slot)", col: "#facc15" },
+                    { z: (zTop0 + zTop1) / 2, text: "2. Upper FR-4 (1.6 mm)", col: "#f87171" },
+                    { z: (zGnd + zTop0) / 2, text: "3. 2.0 mm Air Gap", col: "#38bdf8" },
+                    { z: zGnd, text: "4. Ground Plane + DGS", col: "#c084fc" },
+                    { z: (zBot0 + zBot1) / 2, text: "5. Lower FR-4 (1.6 mm)", col: "#fca5a5" }
+                ].forEach(c => {
+                    const a = proj(39, 0, c.z);
+                    ctx.save(); ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(labelX - 140, a.y); ctx.stroke(); ctx.setLineDash([]);
+                    ctx.fillStyle = c.col; ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+                    ctx.fillText(c.text, labelX, a.y); ctx.restore();
+                });
+            }
+
+            /* =================================================================
+               RENDERER 2: CST SURFACE CURRENT ANIMATION
+               ================================================================= */
+            function renderCST() {
+                if (state.loadedCurrent[state.band]) {
+                    cstMediaCard.style.transform = `rotateX(${state.cstPitch}deg) rotateY(${state.cstYaw}deg)`;
+                    return;
+                }
+                const W = dims.cst.w, H = dims.cst.h, ctx = ctxCst;
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+                const isLow = state.band === "low", b = BANDS[state.band];
+                const cosP = Math.cos(state.phase), sinP = Math.sin(state.phase);
+                const availW = W - 86, boardPx = Math.min(availW * 0.72, H * 0.76), mm = boardPx / 78;
+                const cx = availW * 0.52, cy = H * 0.49;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate((state.cstYaw * Math.PI) / 180);
+
+                ctx.fillStyle = "#facc15"; ctx.fillRect(-39 * mm, -39 * mm, 78 * mm, 78 * mm);
+                ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1.4; ctx.strokeRect(-39 * mm, -39 * mm, 78 * mm, 78 * mm);
+
+                const ch = 6.5;
+                const patchPts = [[-29 + ch, -25], [29, -25], [29, 25 - ch], [29 - ch, 25], [-29, 25], [-29, -25 + ch]];
+                ctx.beginPath();
+                patchPts.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt[0] * mm, pt[1] * mm); else ctx.lineTo(pt[0] * mm, pt[1] * mm); });
+                ctx.closePath(); ctx.fillStyle = "#fde047"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.3; ctx.stroke();
+
+                ctx.strokeRect(-10 * mm, -14 * mm, 2.5 * mm, 17 * mm);
+                ctx.strokeRect(7.5 * mm, -14 * mm, 2.5 * mm, 17 * mm);
+                ctx.strokeRect(-10 * mm, 0.5 * mm, 20 * mm, 2.5 * mm);
+
+                ctx.fillStyle = "#facc15"; ctx.fillRect(-4 * mm, 6 * mm, 8 * mm, 33 * mm); ctx.strokeRect(-4 * mm, 6 * mm, 8 * mm, 33 * mm);
+
+                [[-34.5, -34.5], [34.5, -34.5], [34.5, 34.5], [-34.5, 34.5]].forEach(([mx, my]) => {
+                    ctx.beginPath(); ctx.arc(mx * mm, my * mm, 2.4 * mm, 0, Math.PI * 2);
+                    ctx.fillStyle = "#ffffff"; ctx.fill(); ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.2; ctx.stroke();
+                });
+
+                const stepMm = isLow ? 5.2 : 6.2;
+                for (let xMm = -27; xMm <= 27; xMm += stepMm) {
+                    for (let yMm = -23; yMm <= 36; yMm += stepMm) {
+                        if (yMm > 25 && Math.abs(xMm) > 5) continue;
+                        let vx = 0, vy = 0, mag = 0;
+                        if (isLow) {
+                            const onFeed = Math.abs(xMm) <= 5.5 && yMm >= 4;
+                            const nearU = Math.abs(xMm) <= 14 && yMm >= -17 && yMm <= 7;
+                            const nearEdge = Math.abs(xMm) > 19 || yMm < -16;
+                            if (onFeed) { vy = -cosP; vx = 0.08 * Math.sin(yMm * 0.3); mag = 0.96; }
+                            else if (nearU) { const a = Math.atan2(yMm + 5, xMm); vx = -Math.sin(a) * cosP * 0.95; vy = Math.cos(a) * cosP * 0.95; mag = 0.9; }
+                            else if (nearEdge) { vx = (yMm < 0 ? (xMm > 0 ? 0.5 : -0.5) : 0) * cosP; vy = (xMm > 0 ? 0.85 : -0.85) * cosP; mag = 0.78; }
+                            else { vy = -0.7 * cosP; vx = (xMm > 0 ? 0.45 : -0.45) * sinP; mag = 0.62; }
+                        } else {
+                            const onFeed = Math.abs(xMm) <= 6.2 && yMm >= 2;
+                            const onUBase = Math.abs(xMm) <= 12 && yMm >= -2 && yMm <= 5.5;
+                            if (onFeed) { vy = -cosP; mag = 0.92; }
+                            else if (onUBase) { vx = (xMm >= 0 ? 0.8 : -0.8) * cosP; vy = -0.35 * cosP; mag = 0.82; }
+                            else { vy = -0.85 * Math.cos((yMm / 25) * (Math.PI / 2)) * cosP; vx = 0.08 * sinP; mag = 0.38 + 0.16 * Math.abs(Math.cos((yMm / 25) * (Math.PI / 2))); }
+                        }
+                        const vn = Math.hypot(vx, vy);
+                        if (vn < 0.08) continue;
+                        const lenPx = (isLow ? 8.5 : 7.0) * (0.45 + 0.55 * mag);
+                        const dx = (vx / vn) * lenPx, dy = (vy / vn) * lenPx;
+                        drawArrow2D(ctx, xMm * mm - dx * 0.4, yMm * mm - dy * 0.4, xMm * mm + dx * 0.6, yMm * mm + dy * 0.6, cstColor(mag), isLow ? 1.8 : 1.45, isLow ? 5.2 : 4.5, false, false);
+                    }
+                }
+                ctx.restore();
+
+                // Vertical CST Colorbar (0 to 5 A/m)
+                const cbW = 16, cbH = Math.min(250, H * 0.64), cbX = W - 36, cbY = (H - cbH) / 2 + 6;
+                ctx.fillStyle = "#f1f5f9"; ctx.fillRect(cbX - 38, cbY - 26, 66, cbH + 40);
+                ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1; ctx.strokeRect(cbX - 38, cbY - 26, 66, cbH + 40);
+                const cbGrad = ctx.createLinearGradient(0, cbY + cbH, 0, cbY);
+                cbGrad.addColorStop(0, "#0000ff"); cbGrad.addColorStop(0.25, "#00ffff"); cbGrad.addColorStop(0.5, "#00ff00"); cbGrad.addColorStop(0.75, "#ffff00"); cbGrad.addColorStop(1, "#ff0000");
+                ctx.fillStyle = cbGrad; ctx.fillRect(cbX, cbY, cbW, cbH); ctx.strokeStyle = "#334155"; ctx.strokeRect(cbX, cbY, cbW, cbH);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("A/m", cbX - 4, cbY - 11);
+                ctx.font = "10px ui-monospace, monospace"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+                [5, 4.2, 3.6, 3, 2.4, 1.8, 1.2, 0.6, 0].forEach(t => ctx.fillText(t.toString(), cbX - 5, cbY + cbH * (1 - t / 5)));
+
+                // Bottom-Left CST Info Box
+                const boxW = 182, boxH = 68, boxX = 10, boxY = H - boxH - 10;
+                ctx.fillStyle = "rgba(241,245,249,0.95)"; ctx.fillRect(boxX, boxY, boxW, boxH);
+                ctx.strokeStyle = "#cbd5e1"; ctx.strokeRect(boxX, boxY, boxW, boxH);
+                const phaseDeg = Math.round(((state.phase * 180) / Math.PI) % 360);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 10.5px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+                ctx.fillText(`surface current (f=${isLow ? "1.584" : "2.45"}) [1]`, boxX + 8, boxY + 7);
+                ctx.font = "10.5px ui-monospace, monospace"; ctx.fillStyle = "#334155";
+                ctx.fillText(`Frequency  ${b.label}`, boxX + 8, boxY + 23);
+                ctx.fillText(`Phase      ${phaseDeg}°`, boxX + 8, boxY + 37);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 10.5px ui-monospace, monospace";
+                ctx.fillText(`Maximum    ${b.maxJ}`, boxX + 8, boxY + 51);
+            }
+
+            /* =================================================================
+               RENDERER 3: HIGH-ADVANCE DEEP EM PHYSICS 2D CROSS-SECTION
+               ================================================================= */
+            function renderDeepCrossSection() {
+                const W = dims.cross.w, H = dims.cross.h, ctx = ctxCross;
+                ctx.clearRect(0, 0, W, H);
+
+                // Subtle Engineering Grid
+                ctx.save();
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.04)";
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+                for (let gy = 0; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+                ctx.restore();
+
+                const isHigh = state.band === "high";
+                const cosP = Math.cos(state.phase); // E-field & Voltage phase
+                const sinP = Math.sin(state.phase); // H-field & Current phase (90° quadrature)
+                const isSmall = W < 620;
+
+                // Responsive 5-Layer Cross-Section Geometry
+                const cx = W * 0.53;
+                const boardW = Math.min(W * 0.68, 600);
+                const bx = cx - boardW / 2;
+                const patchW = boardW * 0.62;
+                const px = cx - patchW / 2;
+
+                const yPatch = H * 0.56, hPatch = 8;
+                const yTopFR4 = yPatch + hPatch, hTopFR4 = 24;
+                const yAir = yTopFR4 + hTopFR4, hAir = 44;
+                const yGnd = yAir + hAir, hGnd = 8;
+                const yBotFR4 = yGnd + hGnd, hBotFR4 = 24;
+
+                // -------------------------------------------------------------
+                // LAYER 5: WAVE DETACHMENT (NEAR-FIELD + FAR-FIELD LOOPS)
+                // -------------------------------------------------------------
+                if (state.layers.detach) {
+                    const radRgb = isHigh ? "16, 185, 129" : "245, 158, 11";
+                    // Reactive Near-Field Breathing Loop close to patch
+                    const breath = 14 + Math.abs(cosP) * 20;
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(56, 189, 248, ${0.18 + Math.abs(cosP) * 0.35})`;
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.ellipse(cx, yPatch - 6, patchW * 0.42, breath, 0, Math.PI, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.restore();
+
+                    // Propagating Detached Far-Field Closed EM Loops (pinch off every half-cycle)
+                    const numLoops = 3;
+                    for (let i = 0; i < numLoops; i++) {
+                        const prog = ((state.phase / Math.PI) + i / numLoops) % 1;
+                        const ly = yPatch - 48 - prog * (yPatch - 88);
+                        const rx = patchW * (0.34 + prog * 0.36);
+                        const ry = 12 + prog * 18;
+                        const alpha = Math.sin(prog * Math.PI) * (isHigh ? 0.82 : 0.6);
+
+                        ctx.save();
+                        ctx.strokeStyle = `rgba(${radRgb}, ${alpha})`;
+                        ctx.lineWidth = isHigh ? 2.2 : 1.7;
+                        ctx.shadowColor = `rgba(${radRgb}, 0.6)`;
+                        ctx.shadowBlur = 8;
+                        ctx.beginPath();
+                        ctx.ellipse(cx, ly, rx, ry, 0, 0, Math.PI * 2);
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    // Broadside Poynting Vector S = E x H
+                    drawArrow2D(ctx, cx, yPatch - 46, cx, 22, isHigh ? "#10b981" : "#f59e0b", 3, 10, true, false);
+                    ctx.save();
+                    ctx.fillStyle = isHigh ? "#34d399" : "#fbbf24";
+                    ctx.font = `bold ${isSmall ? 10 : 11.5}px system-ui, sans-serif`;
+                    ctx.textAlign = "left";
+                    ctx.fillText(`S = E × H (${isHigh ? "6.50 dBi Broadside" : "2.04 dBi Lower Band"})`, cx + 10, 32);
+                    ctx.restore();
+                }
+
+                // -------------------------------------------------------------
+                // LAYER 4: EQUIVALENT MAGNETIC CURRENT SLOTS (Ms) & WAVEFRONTS
+                // -------------------------------------------------------------
+                if (state.layers.slots) {
+                    const slotAlpha = 0.3 + Math.abs(cosP) * 0.7;
+                    [px, px + patchW].forEach((sx, idx) => {
+                        // Glowing cyan/gold slot halo
+                        const halo = ctx.createRadialGradient(sx, yPatch + 4, 2, sx, yPatch + 4, 20);
+                        halo.addColorStop(0, `rgba(56, 189, 248, ${slotAlpha})`);
+                        halo.addColorStop(0.5, `rgba(250, 204, 21, ${slotAlpha * 0.55})`);
+                        halo.addColorStop(1, "rgba(56, 189, 248, 0)");
+                        ctx.fillStyle = halo;
+                        ctx.beginPath(); ctx.arc(sx, yPatch + 4, 20, 0, Math.PI * 2); ctx.fill();
+
+                        // Coherent circular wavefronts emitted from each slot
+                        for (let k = 0; k < 2; k++) {
+                            const wp = ((state.phase / (Math.PI * 2)) + k * 0.5) % 1;
+                            const r = 14 + wp * 95;
+                            const wa = (1 - wp) * 0.38;
+                            ctx.save();
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${wa})`;
+                            ctx.lineWidth = 1.2;
+                            ctx.beginPath();
+                            ctx.arc(sx, yPatch, r, Math.PI * 1.05, Math.PI * 1.95);
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+
+                        ctx.save();
+                        ctx.fillStyle = "#38bdf8";
+                        ctx.font = "bold 10px ui-monospace, monospace";
+                        ctx.textAlign = idx === 0 ? "right" : "left";
+                        ctx.fillText("Ms = -2n̂×Ea", idx === 0 ? sx - 12 : sx + 12, yPatch - 10);
+                        ctx.restore();
+                    });
+                }
+
+                // -------------------------------------------------------------
+                // LAYER 1: V / I STANDING WAVE & IMPEDANCE PROFILE
+                // -------------------------------------------------------------
+                if (state.layers.vi) {
+                    const axisY = yPatch - 92;
+                    const ampV = 42, ampI = 36;
+
+                    // Zero-Reference Axis
+                    ctx.save();
+                    ctx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+                    ctx.setLineDash([4, 4]);
+                    ctx.beginPath(); ctx.moveTo(px - 10, axisY); ctx.lineTo(px + patchW + 10, axisY); ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Voltage Standing Wave: V(x,t) = V0 * cos(pi * u) * cos(wt)  [u in 0..1]
+                    ctx.strokeStyle = "#f59e0b";
+                    ctx.lineWidth = 2.6;
+                    ctx.shadowColor = "#f59e0b";
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    for (let i = 0; i <= 60; i++) {
+                        const u = i / 60;
+                        const x = px + u * patchW;
+                        const val = Math.cos(Math.PI * u) * cosP;
+                        const y = axisY - val * ampV;
+                        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+
+                    // Current Standing Wave: I(x,t) = I0 * sin(pi * u) * sin(wt) [90 deg quadrature]
+                    ctx.strokeStyle = "#a855f7";
+                    ctx.lineWidth = 2.5;
+                    ctx.shadowColor = "#a855f7";
+                    ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    for (let i = 0; i <= 60; i++) {
+                        const u = i / 60;
+                        const x = px + u * patchW;
+                        const val = Math.sin(Math.PI * u) * sinP;
+                        const y = axisY - val * ampI;
+                        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                    ctx.shadowBlur = 0;
+
+                    // Virtual Ground Marker at exact center
+                    ctx.fillStyle = "#38bdf8";
+                    ctx.beginPath(); ctx.arc(cx, axisY, 4.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.font = "bold 10.5px system-ui, sans-serif";
+                    ctx.textAlign = "center";
+                    ctx.fillText("Virtual Ground (V = 0, Z = 0 Ω)", cx, axisY - ampV - 14);
+
+                    // Subtle Impedance Scale Markers (High Z at edges, 50 Ohm inset match)
+                    const insetX = px + patchW * 0.28;
+                    ctx.fillStyle = "#f59e0b";
+                    ctx.font = "600 9.5px ui-monospace, monospace";
+                    ctx.textAlign = "left";
+                    ctx.fillText("V(x,t) ~200 Ω", px, axisY - ampV - 2);
+                    ctx.fillStyle = "#a855f7";
+                    ctx.textAlign = "right";
+                    ctx.fillText("I(x,t) [90° Quad]", px + patchW, axisY - ampV - 2);
+
+                    // 50 Ohm Inset Match Callout
+                    ctx.strokeStyle = "rgba(16, 185, 129, 0.7)";
+                    ctx.setLineDash([2, 2]);
+                    ctx.beginPath(); ctx.moveTo(insetX, axisY + 8); ctx.lineTo(insetX, yPatch); ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = "#10b981";
+                    ctx.textAlign = "center";
+                    ctx.fillText("50 Ω Inset", insetX, axisY + 18);
+                    ctx.restore();
+                }
+
+                // -------------------------------------------------------------
+                // 5-LAYER STACKUP GEOMETRY (EXACT TOP-TO-BOTTOM ORDER)
+                // -------------------------------------------------------------
+                // 2. Top FR-4 (1.6 mm)
+                ctx.fillStyle = "rgba(185, 28, 28, 0.72)"; ctx.fillRect(bx, yTopFR4, boardW, hTopFR4);
+                ctx.strokeStyle = "rgba(254, 202, 202, 0.35)"; ctx.strokeRect(bx, yTopFR4, boardW, hTopFR4);
+
+                // 3. 2.0 mm Air Gap
+                ctx.fillStyle = "rgba(56, 189, 248, 0.08)"; ctx.fillRect(bx, yAir, boardW, hAir);
+                ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(56, 189, 248, 0.4)"; ctx.strokeRect(bx, yAir, boardW, hAir); ctx.restore();
+                ctx.fillStyle = "rgba(56, 189, 248, 0.55)"; ctx.font = "600 10px ui-monospace, monospace"; ctx.textAlign = "right";
+                ctx.fillText("2.0 mm Air Gap (ε_eff ≈ 1.53)", bx + boardW - 8, yAir + hAir - 7);
+
+                // 4. DGS Ground Plane
+                const dgsW = 68;
+                ctx.fillStyle = "#eab308";
+                ctx.fillRect(bx, yGnd, (boardW - dgsW) / 2, hGnd);
+                ctx.fillRect(cx + dgsW / 2, yGnd, (boardW - dgsW) / 2, hGnd);
+                ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 1.6; ctx.strokeRect(cx - dgsW / 2, yGnd, dgsW, hGnd);
+
+                // 5. Bottom FR-4 (1.6 mm)
+                ctx.fillStyle = "rgba(153, 27, 27, 0.68)"; ctx.fillRect(bx, yBotFR4, boardW, hBotFR4);
+                ctx.strokeStyle = "rgba(254, 202, 202, 0.25)"; ctx.strokeRect(bx, yBotFR4, boardW, hBotFR4);
+
+                // 1. Top Copper Patch
+                ctx.fillStyle = "#facc15"; ctx.fillRect(px, yPatch, patchW, hPatch);
+                ctx.strokeStyle = "#fef08a"; ctx.strokeRect(px, yPatch, patchW, hPatch);
+
+                // Internal Cavity Standing-Wave E-Field Arrows
+                for (let i = 0; i < 9; i++) {
+                    const u = (i / 8) * 2 - 1; // -1 to +1
+                    const x = cx + u * (patchW * 0.45);
+                    const ez = -Math.sin((Math.PI / 2) * u) * cosP;
+                    const mag = Math.abs(ez);
+                    if (mag > 0.08) {
+                        const midY = (yTopFR4 + yGnd) / 2;
+                        const halfH = ((yGnd - yTopFR4) / 2 - 6) * mag;
+                        const col = `rgba(56, 189, 248, ${0.3 + mag * 0.7})`;
+                        if (ez > 0) drawArrow2D(ctx, x, midY + halfH, x, midY - halfH, col, 1.8, 5.5, false, false);
+                        else drawArrow2D(ctx, x, midY - halfH, x, midY + halfH, col, 1.8, 5.5, false, false);
+                    }
+                }
+
+                // Curved Fringing E-Field Lines (Expanded across 2mm Air Gap)
+                const fAlpha = Math.max(0.25, Math.abs(cosP));
+                ctx.save();
+                ctx.strokeStyle = `rgba(56, 189, 248, ${fAlpha})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(px, yPatch + 4); ctx.quadraticCurveTo(px - 36, yAir + hAir * 0.45, px - 14, yGnd); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(px + patchW, yPatch + 4); ctx.quadraticCurveTo(px + patchW + 36, yAir + hAir * 0.45, px + patchW + 14, yGnd); ctx.stroke();
+                ctx.restore();
+
+                // -------------------------------------------------------------
+                // LAYER 2: Ez / Ex VECTOR SPLIT (OPPOSITE Ez CANCEL vs IN-PHASE Ex ADD)
+                // -------------------------------------------------------------
+                if (state.layers.vectors && Math.abs(cosP) > 0.12) {
+                    const dir = cosP >= 0 ? 1 : -1;
+                    const vLen = 30 * Math.max(0.45, Math.abs(cosP));
+                    const lx = px - 38, rx = px + patchW + 38, vy = yAir + 10;
+
+                    // Left Edge: Vertical Ez (Red Dashed) & Horizontal Ex (Emerald Solid)
+                    drawArrow2D(ctx, lx, vy, lx, vy + vLen * dir, "#f43f5e", 2.4, 7, true, true);
+                    drawArrow2D(ctx, lx, vy, lx - vLen * dir, vy, "#10b981", 2.6, 8, true, false);
+
+                    // Right Edge: Vertical Ez (OPPOSITE!) & Horizontal Ex (SAME DIRECTION!)
+                    drawArrow2D(ctx, rx, vy, rx, vy - vLen * dir, "#f43f5e", 2.4, 7, true, true);
+                    drawArrow2D(ctx, rx, vy, rx - vLen * dir, vy, "#10b981", 2.6, 8, true, false);
+
+                    // Clear Labels
+                    ctx.save();
+                    ctx.font = "bold 10px system-ui, sans-serif";
+                    ctx.fillStyle = "#fb7185";
+                    ctx.textAlign = "right"; ctx.fillText("Ez", lx - 6, vy + vLen * 0.55 * dir);
+                    ctx.textAlign = "left"; ctx.fillText("Ez Opposite → Cancels Out", rx + 10, vy - 14);
+                    ctx.fillStyle = "#34d399";
+                    ctx.textAlign = "left"; ctx.fillText("Ex In-Phase → Adds Broadside", rx + 10, vy + 18);
+                    ctx.restore();
+                }
+
+                // -------------------------------------------------------------
+                // LAYER 3: DYNAMIC + / - CHARGES & MIRROR IMAGE CHARGES
+                // -------------------------------------------------------------
+                if (state.layers.charges && Math.abs(cosP) > 0.1) {
+                    const cAlpha = Math.min(1, Math.abs(cosP) * 1.25);
+                    const lSign = cosP > 0 ? "+" : "−", rSign = cosP > 0 ? "−" : "+";
+                    const lCol = cosP > 0 ? "#f43f5e" : "#38bdf8", rCol = cosP > 0 ? "#38bdf8" : "#f43f5e";
+
+                    ctx.save();
+                    ctx.globalAlpha = cAlpha;
+                    ctx.font = "bold 15px system-ui, sans-serif";
+                    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+
+                    // Top Copper Patch Charges
+                    ctx.fillStyle = lCol; ctx.shadowColor = lCol; ctx.shadowBlur = 10;
+                    ctx.fillText(lSign, px + 14, yPatch - 10); ctx.fillText(lSign, px + 32, yPatch - 10);
+                    ctx.fillStyle = rCol; ctx.shadowColor = rCol;
+                    ctx.fillText(rSign, px + patchW - 14, yPatch - 10); ctx.fillText(rSign, px + patchW - 32, yPatch - 10);
+
+                    // Opposite Mirror Image Charges on DGS Ground Plane
+                    ctx.font = "bold 12px system-ui, sans-serif";
+                    ctx.fillStyle = rCol; ctx.shadowColor = rCol;
+                    ctx.fillText(rSign, px + 14, yGnd + hGnd + 9); ctx.fillText(rSign, px + 32, yGnd + hGnd + 9);
+                    ctx.fillStyle = lCol; ctx.shadowColor = lCol;
+                    ctx.fillText(lSign, px + patchW - 14, yGnd + hGnd + 9); ctx.fillText(lSign, px + patchW - 32, yGnd + hGnd + 9);
+                    ctx.restore();
+                }
+
+                // -------------------------------------------------------------
+                // LAYER 5 (BOTTOM): DGS RETURN-CURRENT DETOUR & EQUIVALENT LC CIRCUIT
+                // -------------------------------------------------------------
+                if (state.layers.detach) {
+                    const pulse = 0.55 + 0.45 * Math.abs(sinP);
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(168, 85, 247, ${pulse})`;
+                    ctx.lineWidth = 2.2;
+                    ctx.shadowColor = "#a855f7";
+                    ctx.shadowBlur = 10 * pulse;
+                    ctx.setLineDash([5, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(cx - dgsW / 2 - 18, yGnd + 4);
+                    ctx.quadraticCurveTo(cx, yBotFR4 + hBotFR4 + 14, cx + dgsW / 2 + 18, yGnd + 4);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Equivalent Parallel LC Tank Symbol (L_DGS || C_DGS)
+                    const lcY = yBotFR4 + hBotFR4 + 28;
+                    ctx.strokeStyle = `rgba(192, 132, 252, ${pulse})`;
+                    ctx.lineWidth = 1.6;
+                    // Inductor coils (top branch)
+                    ctx.beginPath();
+                    for (let k = 0; k < 3; k++) {
+                        ctx.arc(cx - 12 + k * 12, lcY - 8, 6, Math.PI, 0);
+                    }
+                    ctx.stroke();
+                    // Capacitor plates (bottom branch)
+                    ctx.beginPath();
+                    ctx.moveTo(cx - 18, lcY + 8); ctx.lineTo(cx - 3, lcY + 8);
+                    ctx.moveTo(cx - 3, lcY + 2); ctx.lineTo(cx - 3, lcY + 14);
+                    ctx.moveTo(cx + 3, lcY + 2); ctx.lineTo(cx + 3, lcY + 14);
+                    ctx.moveTo(cx + 3, lcY + 8); ctx.lineTo(cx + 18, lcY + 8);
+                    ctx.stroke();
+
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = "#c084fc";
+                    ctx.font = "bold 10.5px ui-monospace, monospace";
+                    ctx.textAlign = "left";
+                    ctx.fillText("DGS Return-Current Detour (L_DGS ∥ C_DGS)", cx + 28, lcY + 3);
+                    ctx.restore();
+                }
+
+                // Exact 5-Layer Labels on Left
+                ctx.save();
+                ctx.font = `600 ${isSmall ? 9.5 : 10.5}px system-ui, sans-serif`;
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#facc15"; ctx.fillText("1. Copper Patch", bx - 8, yPatch + 6);
+                ctx.fillStyle = "#fca5a5"; ctx.fillText("2. Top FR-4 (1.6 mm)", bx - 8, yTopFR4 + 15);
+                ctx.fillStyle = "#38bdf8"; ctx.fillText("3. 2.0 mm Air Gap", bx - 8, yAir + 24);
+                ctx.fillStyle = "#c084fc"; ctx.fillText("4. DGS Ground Plane", bx - 8, yGnd + 6);
+                ctx.fillStyle = "#f87171"; ctx.fillText("5. Bottom FR-4 (1.6 mm)", bx - 8, yBotFR4 + 15);
+                ctx.restore();
+            }
+
+            /* =================================================================
+               RENDERER 4: INTERACTIVE SIMULATED S11 RETURN LOSS (1.0 - 3.0 GHz)
+               ================================================================= */
+            function s11Model(f) {
+                return Math.max(-38, -1.2 - 32.55 / (1 + Math.pow((f - 1.584) / 0.022, 2)) - 28.50 / (1 + Math.pow((f - 2.43) / 0.064, 2)));
+            }
+
+            function renderS11() {
+                const W = dims.s11.w, H = dims.s11.h, ctx = ctxS11;
+                ctx.clearRect(0, 0, W, H);
+                const padL = 54, padR = 24, padT = 22, padB = 40, pw = W - padL - padR, ph = H - padT - padB;
+                const fx = f => padL + ((f - 1.0) / 2.0) * pw;
+                const fy = db => padT + ((0 - db) / 40) * ph;
+
+                // Wideband highlight (2.35 - 2.53 GHz)
+                ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
+                ctx.fillRect(fx(2.35), padT, fx(2.53) - fx(2.35), ph);
+
+                ctx.strokeStyle = "rgba(148,163,184,0.14)"; ctx.lineWidth = 1; ctx.font = "10.5px ui-monospace, monospace"; ctx.fillStyle = "#94a3b8";
+                for (let db = 0; db >= -40; db -= 10) {
+                    const y = fy(db); ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+                    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(db + " dB", padL - 8, y);
+                }
+                for (let f = 1.0; f <= 3.01; f += 0.25) {
+                    const x = fx(f); ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+                    if (Math.round(f * 100) % 50 === 0) {
+                        ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(f.toFixed(1), x, H - padB + 6);
+                    }
+                }
+                ctx.fillStyle = "#cbd5e1"; ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "center";
+                ctx.fillText("Frequency (GHz)", padL + pw / 2, H - 14);
+
+                // -10 dB Reference Line
+                ctx.save(); ctx.strokeStyle = "rgba(244,63,94,0.75)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
+                ctx.beginPath(); ctx.moveTo(padL, fy(-10)); ctx.lineTo(W - padR, fy(-10)); ctx.stroke();
+                ctx.fillStyle = "#fb7185"; ctx.font = "bold 10px ui-monospace, monospace"; ctx.textAlign = "left";
+                ctx.fillText("-10 dB Bandwidth Reference", padL + 8, fy(-10) - 8); ctx.restore();
+
+                // S11 Curve
+                ctx.save(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 8;
+                ctx.beginPath();
+                for (let i = 0; i <= 260; i++) {
+                    const f = 1.0 + (i / 260) * 2.0, x = fx(f), y = fy(s11Model(f));
+                    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke(); ctx.restore();
+
+                // Resonance Markers
+                [
+                    { key: "low", f: 1.584, db: -33.75, col: "#f59e0b", label: "1.584 GHz (-33.75 dB)" },
+                    { key: "high", f: 2.43, db: -29.70, col: "#10b981", label: "2.43 GHz (-29.70 dB)" }
+                ].forEach(m => {
+                    const mx = fx(m.f), my = fy(m.db), active = state.band === m.key;
+                    ctx.save(); ctx.beginPath(); ctx.arc(mx, my, active ? 6.5 : 4.5, 0, Math.PI * 2);
+                    ctx.fillStyle = m.col; ctx.fill(); ctx.strokeStyle = "#0b1120"; ctx.lineWidth = 1.5; ctx.stroke();
+                    ctx.fillStyle = m.col; ctx.font = (active ? "bold " : "") + "10.5px ui-monospace, monospace";
+                    ctx.textAlign = m.key === "low" ? "left" : "right";
+                    ctx.fillText(m.label, mx + (m.key === "low" ? 10 : -10), my + 2); ctx.restore();
+                });
+
+                // Hover Crosshair
+                if (state.hoverFreq !== null) {
+                    const hx = fx(state.hoverFreq), hdb = s11Model(state.hoverFreq), hy = fy(hdb);
+                    ctx.save(); ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.setLineDash([3, 3]);
+                    ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, H - padB); ctx.stroke(); ctx.setLineDash([]);
+                    ctx.fillStyle = "#f8fafc"; ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fill();
+                    ctx.font = "bold 10.5px ui-monospace, monospace"; ctx.textAlign = state.hoverFreq > 2.4 ? "right" : "left";
+                    ctx.fillText(`${state.hoverFreq.toFixed(3)} GHz : ${hdb.toFixed(1)} dB`, hx + (state.hoverFreq > 2.4 ? -8 : 8), Math.max(padT + 14, hy - 10));
+                    ctx.restore();
+                }
+            }
+
+            canvasS11.addEventListener("mousemove", e => {
+                const rect = canvasS11.getBoundingClientRect();
+                const f = 1.0 + ((e.clientX - rect.left - 54) / (dims.s11.w - 78)) * 2.0;
+                state.hoverFreq = (f >= 1.0 && f <= 3.0) ? f : null;
+                if (state.hoverFreq !== null) {
+                    if (Math.abs(f - 1.584) < 0.08 && state.band !== "low") { state.band = "low"; updateBandUI(); }
+                    else if (Math.abs(f - 2.43) < 0.12 && state.band !== "high") { state.band = "high"; updateBandUI(); }
+                }
+            });
+            canvasS11.addEventListener("mouseleave", () => { state.hoverFreq = null; });
+            canvasS11.addEventListener("click", e => {
+                const rect = canvasS11.getBoundingClientRect();
+                const f = 1.0 + ((e.clientX - rect.left - 54) / (dims.s11.w - 78)) * 2.0;
+                state.band = Math.abs(f - 1.584) < Math.abs(f - 2.43) ? "low" : "high";
+                updateBandUI();
+            });
+
+            /* =================================================================
+               RENDERER 5: 3D FARFIELD RADIATION PATTERN STUDIO
+               ================================================================= */
+            function renderFarfield() {
+                const item = state.loadedFarfield[currentFfKey()];
+                if (item && item.type === "image") {
+                    const ry = (state.ffYaw * 180) / Math.PI;
+                    const rx = -(state.ffPitch * 180) / Math.PI * 0.6;
+                    ffMediaCard.style.transform = `scale(${state.ffZoom}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                    return;
+                }
+
+                const W = dims.ff.w, H = dims.ff.h, ctx = ctxFf;
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+
+                const b = BANDS[state.band], isDir = state.ffMetric === "dir";
+                const peakVal = (item && item.type === "ascii") ? item.data.maxVal : (isDir ? b.dir : b.gain);
+                const minVal = (item && item.type === "ascii") ? item.data.minVal : (peakVal - 40);
+
+                const cx = (W - 76) * 0.53, cy = H * 0.50;
+                const radiusScale = Math.min(W - 140, H - 70) * 0.37 * state.ffZoom;
+                const cosY = Math.cos(state.ffYaw), sinY = Math.sin(state.ffYaw);
+                const cosP = Math.cos(state.ffPitch), sinP = Math.sin(state.ffPitch);
+
+                function proj(x, y, z) {
+                    const x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
+                    const y2 = y * cosP - z1 * sinP, z2 = y * sinP + z1 * cosP;
+                    const persp = 560 / (560 + z2 * 0.9);
+                    return { x: cx + x1 * radiusScale * persp, y: cy - y2 * radiusScale * persp, depth: z2 };
+                }
+
+                function drawRing(plane, col) {
+                    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath();
+                    for (let i = 0; i <= 48; i++) {
+                        const a = (i / 48) * Math.PI * 2;
+                        const p = plane === "yz" ? proj(0, Math.cos(a) * 1.08, Math.sin(a) * 1.08)
+                                : plane === "xz" ? proj(Math.cos(a) * 1.08, 0, Math.sin(a) * 1.08)
+                                : proj(Math.cos(a) * 1.08, Math.sin(a) * 1.08, 0);
+                        if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+                    }
+                    ctx.stroke(); ctx.restore();
+                }
+                drawRing("yz", "rgba(220, 38, 38, 0.7)");
+                drawRing("xz", "rgba(22, 163, 74, 0.7)");
+                drawRing("xy", "rgba(37, 99, 235, 0.65)");
+
+                function evalPattern(thRad, phRad) {
+                    if (item && item.type === "ascii") {
+                        const thDeg = Math.round((thRad * 180) / Math.PI / 5) * 5;
+                        const phDeg = (Math.round((phRad * 180) / Math.PI / 5) * 5) % 360;
+                        const v = item.data.map.get(`${thDeg}_${phDeg}`);
+                        if (v !== undefined) {
+                            const norm = Math.max(0.05, Math.min(1, (v - minVal) / Math.max(1, peakVal - minVal)));
+                            return { r: norm, norm };
+                        }
+                    }
+                    const cosT = Math.cos(thRad), sinT = Math.sin(thRad);
+                    const pwr = state.band === "high" ? 2.1 : 1.7;
+                    const fwd = cosT > 0 ? Math.pow(cosT, pwr) : 0.14 * Math.pow(-cosT, 1.5);
+                    const r = Math.max(0.12, Math.min(1.0, (0.14 + 0.86 * fwd) * (1 + 0.06 * Math.sin(phRad) * sinT)));
+                    return { r, norm: r };
+                }
+
+                const nTh = 20, nPh = 28, quads = [];
+                for (let i = 0; i < nTh; i++) {
+                    const th0 = (i / nTh) * Math.PI, th1 = ((i + 1) / nTh) * Math.PI;
+                    for (let j = 0; j < nPh; j++) {
+                        const ph0 = (j / nPh) * Math.PI * 2, ph1 = ((j + 1) / nPh) * Math.PI * 2;
+                        const pts = [[th0, ph0], [th1, ph0], [th1, ph1], [th0, ph1]].map(([th, ph]) => {
+                            const { r, norm } = evalPattern(th, ph);
+                            return { p: proj(r * Math.sin(th) * Math.cos(ph), r * Math.sin(th) * Math.sin(ph), r * Math.cos(th)), norm };
+                        });
+                        quads.push({
+                            pts,
+                            depth: (pts[0].p.depth + pts[1].p.depth + pts[2].p.depth + pts[3].p.depth) / 4,
+                            norm: (pts[0].norm + pts[1].norm + pts[2].norm + pts[3].norm) / 4
+                        });
+                    }
+                }
+                quads.sort((a, b) => b.depth - a.depth);
+                quads.forEach(q => {
+                    ctx.beginPath(); ctx.moveTo(q.pts[0].p.x, q.pts[0].p.y);
+                    ctx.lineTo(q.pts[1].p.x, q.pts[1].p.y); ctx.lineTo(q.pts[2].p.x, q.pts[2].p.y); ctx.lineTo(q.pts[3].p.x, q.pts[3].p.y);
+                    ctx.closePath(); ctx.fillStyle = cstColor(q.norm); ctx.fill();
+                    ctx.strokeStyle = "rgba(15, 23, 42, 0.08)"; ctx.lineWidth = 0.5; ctx.stroke();
+                });
+
+                // Coordinate Axes (X, Y, Z / Theta)
+                const o = proj(0, 0, 0), axX = proj(1.25, 0, 0), axY = proj(0, 1.28, 0), axZ = proj(0, 0, 1.32);
+                drawArrow2D(ctx, o.x, o.y, axX.x, axX.y, "#dc2626", 1.8, 7, false, false);
+                drawArrow2D(ctx, o.x, o.y, axY.x, axY.y, "#16a34a", 2.0, 8, false, false);
+                drawArrow2D(ctx, o.x, o.y, axZ.x, axZ.y, "#2563eb", 2.2, 8, false, false);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px system-ui, sans-serif";
+                ctx.fillText("X", axX.x + 5, axX.y); ctx.fillText("Y", axY.x + 5, axY.y - 4); ctx.fillText("Z (Theta)", axZ.x + 6, axZ.y + 3);
+
+                // Vertical dBi Colorbar
+                const cbW = 16, cbH = Math.min(260, H * 0.64), cbX = W - 38, cbY = (H - cbH) / 2 + 6;
+                ctx.fillStyle = "#f1f5f9"; ctx.fillRect(cbX - 44, cbY - 26, 72, cbH + 40);
+                ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1; ctx.strokeRect(cbX - 44, cbY - 26, 72, cbH + 40);
+                const cbGrad = ctx.createLinearGradient(0, cbY + cbH, 0, cbY);
+                cbGrad.addColorStop(0, "#0000ff"); cbGrad.addColorStop(0.25, "#00ffff"); cbGrad.addColorStop(0.5, "#00ff00"); cbGrad.addColorStop(0.75, "#ffff00"); cbGrad.addColorStop(1, "#ff0000");
+                ctx.fillStyle = cbGrad; ctx.fillRect(cbX, cbY, cbW, cbH); ctx.strokeStyle = "#334155"; ctx.strokeRect(cbX, cbY, cbW, cbH);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("dBi", cbX - 6, cbY - 11);
+                ctx.font = "10px ui-monospace, monospace"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+                for (let k = 0; k <= 8; k++) ctx.fillText((peakVal - (k / 8) * (peakVal - minVal)).toFixed(1), cbX - 5, cbY + (k / 8) * cbH);
+
+                // Bottom-Left CST Farfield Info Box
+                const boxW = 208, boxH = 114, boxX = 12, boxY = H - boxH - 12;
+                ctx.fillStyle = "rgba(241,245,249,0.95)"; ctx.fillRect(boxX, boxY, boxW, boxH);
+                ctx.strokeStyle = "#cbd5e1"; ctx.strokeRect(boxX, boxY, boxW, boxH);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 10.5px system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+                ctx.fillText(`farfield (f=${state.band === "low" ? "1.584" : "2.45"}) [1]`, boxX + 8, boxY + 7);
+                ctx.font = "10px ui-monospace, monospace"; ctx.fillStyle = "#334155";
+                ctx.fillText("Type        Farfield", boxX + 8, boxY + 23);
+                ctx.fillText(`Output      ${isDir ? "Directivity" : "Realized Gain"}`, boxX + 8, boxY + 36);
+                ctx.fillText(`Frequency   ${b.label}`, boxX + 8, boxY + 49);
+                ctx.fillText(`Rad. Effic. ${b.radEff}`, boxX + 8, boxY + 62);
+                ctx.fillText(`Tot. Effic. ${b.totEff}`, boxX + 8, boxY + 75);
+                ctx.fillStyle = "#0f172a"; ctx.font = "bold 10.5px ui-monospace, monospace";
+                ctx.fillText(`Peak dBi    ${peakVal.toFixed(3)} dBi`, boxX + 8, boxY + 91);
+            }
+
+            /* =================================================================
+               6. MAIN 60FPS ANIMATION LOOP
+               ================================================================= */
+            function animate(ts) {
+                if (!state.lastTime) state.lastTime = ts;
+                const dt = Math.min((ts - state.lastTime) / 1000, 0.1);
+                state.lastTime = ts;
+
+                if (state.playing) {
+                    state.phase = (state.phase + dt * 2.3 * state.speed) % (Math.PI * 2);
+                    const deg = Math.round((state.phase * 180) / Math.PI) % 360;
+                    phaseSlider.value = deg; phaseVal.textContent = deg + "°";
+                    crossPhaseSlider.value = deg; crossPhaseVal.textContent = deg + "°";
+                }
+
+                // Live Telemetry Update
+                const degNow = Math.round((state.phase * 180) / Math.PI) % 360;
+                const cVal = Math.cos(state.phase), sVal = Math.sin(state.phase);
+                telPhase.textContent = degNow + "°";
+                telCos.textContent = (cVal >= 0 ? "+" : "") + cVal.toFixed(2);
+                telSin.textContent = (sVal >= 0 ? "+" : "") + sVal.toFixed(2);
+
+                if (state.autoRotate3d && !state.drag3d) state.yaw3d += dt * 0.35;
+                if (state.cstAutoRotate && !state.dragCst) state.cstYaw = (state.cstYaw + dt * 28) % 360;
+                if (state.ffAutoRotate && !state.dragFf) state.ffYaw += dt * 0.42;
+
+                render3D();
+                renderCST();
+                renderDeepCrossSection();
+                renderS11();
+                renderFarfield();
+
+                requestAnimationFrame(animate);
+            }
+
+            window.onload = function () {
+                resizeAll();
+                updateBandUI();
+                requestAnimationFrame(animate);
+            };
+        })();
+    </script>
+</body>
+</html>
